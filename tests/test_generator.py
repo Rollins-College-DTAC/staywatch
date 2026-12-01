@@ -92,3 +92,23 @@ def test_no_real_data_patterns(settings):
         assert not re.search(r"\b\d{8,}\b", text)       # no real-looking long listing IDs
         emails = re.findall(r"[\w.]+@[\w.]+", text)
         assert all(e.endswith("@example.com") for e in emails)
+
+
+def test_sample_monthly_reports_look_like_the_export_but_are_fake(tmp_path, monkeypatch):
+    import csv
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "make_sample_reports", Path(__file__).resolve().parents[1] / "scripts" / "make_sample_reports.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "OUT", tmp_path)
+    module.main()
+    files = sorted(tmp_path.glob("*.csv"))
+    assert len(files) == 12
+    lines = files[0].read_text().splitlines()
+    assert lines[0].startswith("Monthly report from ")
+    rows = list(csv.reader(lines[1:]))
+    assert rows[0] == module.COLUMNS and len(rows) == 1 + len(module.LISTINGS)
+    assert all(r[0].startswith("SW-L") for r in rows[1:])            # invented IDs only
+    assert not re.search(r"\b\d{8,}\b", "\n".join(lines))
