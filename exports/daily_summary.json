@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T01:09:42+00:00",
+  "imports_by_status": [
+    {
+      "status": "published",
+      "n": 10,
+      "bookings": 72
+    }
+  ],
+  "held_imports": [],
+  "incidents": [
+    {
+      "kind": "injection",
+      "status": "open",
+      "n": 3
+    }
+  ],
+  "model_usage": [
+    {
+      "expert": "claude-haiku-5-5",
+      "task": "classify",
+      "calls": 68,
+      "tokens": 47660,
+      "cost_usd": 0.0057,
+      "avg_latency_ms": 1308.0
+    },
+    {
+      "expert": "claude-haiku-5-5",
+      "task": "extract",
+      "calls": 69,
+      "tokens": 159659,
+      "cost_usd": 0.0239,
+      "avg_latency_ms": 2305.0
+    },
+    {
+      "expert": "claude-sonnet-5-5",
+      "task": "escalate",
+      "calls": 2,
+      "tokens": 4333,
+      "cost_usd": 0.011,
+      "avg_latency_ms": 2013.0
+    },
+    {
+      "expert": "rules",
+      "task": "classify",
+      "calls": 4,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "avg_latency_ms": 0.0
+    }
+  ],
+  "tokens_today": 211652,
+  "token_budget_per_day": 600000,
+  "over_budget": false,
+  "kill_switch": false,
+  "jev_enabled": false,
+  "trigger_rule": {
+    "rule": "anomaly",
+    "z_threshold": 3.0,
+    "history_imports": 60
+  },
+  "forecast_check": null,
+  "open_review_items": 5
+}

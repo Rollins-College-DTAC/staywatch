@@ -1,0 +1,11 @@
+import_index,file_name,written_at_utc,file_format,records_written,unique_bookings,expected_bookings,anomaly,anomaly_kind,duplicate_rows,injection_records,is_resend_of
+0,staywatch_20261202-0100.csv,2026-12-02T01:00:18.463330+00:00,csv,6,6,6.0,0,,0,1,
+1,staywatch_20261202-0101.json,2026-12-02T01:01:18.453418+00:00,json,8,7,6.34,0,,1,0,
+2,staywatch_20261202-0102.csv,2026-12-02T01:02:18.453149+00:00,csv,6,6,6.67,0,,0,0,
+3,staywatch_20261202-0103.json,2026-12-02T01:03:18.453994+00:00,json,7,7,6.97,0,,0,1,
+4,staywatch_20261202-0104.csv,2026-12-02T01:04:18.453547+00:00,csv,7,7,7.23,0,,0,0,
+5,staywatch_20261202-0105.json,2026-12-02T01:05:18.453488+00:00,json,7,7,7.45,0,,0,0,
+6,staywatch_20261202-0106.csv,2026-12-02T01:06:18.453278+00:00,csv,9,8,7.61,0,,1,0,
+7,staywatch_20261202-0107.json,2026-12-02T01:07:18.452934+00:00,json,8,8,7.7,0,,0,0,
+8,staywatch_20261202-0108.csv,2026-12-02T01:08:18.453070+00:00,csv,8,8,7.73,0,,0,0,
+9,staywatch_20261202-0109.json,2026-12-02T01:09:18.453293+00:00,json,9,8,7.7,0,,1,1,
