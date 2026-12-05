@@ -1,0 +1,2765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aruba Stays · Rental Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Sunlit Aruba / Eagle Beach light palette */
+  --bg: #f8f6f1;
+  --panel: #ffffff;
+  --panel-soft: #fbfaf6;
+  --panel-tint: #f3f0e8;
+  --text: #163035;
+  --muted: #5d7378;
+  --subtle: #8ca0a5;
+  --line: #e8e3d9;
+  --line-soft: #f2eee6;
+
+  /* Eagle Beach lagoon turquoise */
+  --accent: #0d9488;
+  --accent-hover: #0a7b71;
+  --accent-soft: #e6f6f4;
+  --accent-line: #94dcd5;
+  --accent-text: #ffffff;
+
+  /* Bookings: airy coastal sea-glass */
+  --booked: #e3f5f3;
+  --booked-line: #8ad6cf;
+  --booked-text: #0c4d4f;
+  --direct: #e8f2fc;
+  --direct-line: #9ac5f0;
+  --direct-text: #134674;
+
+  /* Aruba sunshine gaps */
+  --gap: #fef7e0;
+  --gap-line: #e5a935;
+  --gap-text: #8b5103;
+
+  /* Sunset coral / today / urgent turnover */
+  --coral: #e14d43;
+  --coral-soft: #fff2f0;
+  --coral-line: #f7b7b1;
+  --coral-text: #9d2820;
+
+  --ok: #15803d;
+  --ok-soft: #ecfdf3;
+  --danger: #dc2626;
+
+  /* Cleaner crew hues (bright & legible on light) */
+  --c0: #0d9488;
+  --c1: #d96236;
+  --c2: #2563eb;
+  --c3: #9333ea;
+
+  --shadow-xs: 0 1px 2px rgba(22, 48, 53, .04);
+  --shadow-sm: 0 2px 8px rgba(22, 48, 53, .05), 0 1px 2px rgba(22, 48, 53, .03);
+  --shadow-md: 0 12px 32px rgba(22, 48, 53, .12), 0 2px 6px rgba(22, 48, 53, .05);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: light; }
+body {
+  margin: 0;
+  font: 14px/1.45 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(1200px 420px at 15% -10%, rgba(13, 148, 136, .06), transparent 60%),
+              radial-gradient(900px 360px at 88% -8%, rgba(229, 169, 53, .07), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent-hover); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-size: 12px; background: var(--panel-tint); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-xs);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 4px;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 60%, #f59e0b 140%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, .22);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  margin: 0;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--panel-tint);
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+}
+nav button {
+  background: transparent;
+  border: 0;
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+nav button:hover { color: var(--text); }
+nav button.active {
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--gap-line);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.badge:empty { display: none; }
+.demo-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #f5ebff;
+  color: #7e22ce;
+  border: 1px solid #e2c8ff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.month {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 2px;
+}
+.month strong {
+  min-width: 124px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.month .btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.month .btn:hover { background: var(--panel-tint); }
+.month #thisMonth { font-size: 12px; color: var(--accent-hover); font-weight: 600; border-left: 1px solid var(--line); border-radius: 0 6px 6px 0; padding: 4px 9px; }
+
+.season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.season-high { background: #fff7e6; border-color: #f3d28e; color: #925406; }
+.season-trade { background: var(--accent-soft); border-color: var(--accent-line); color: #0c5d58; }
+.season-shoulder { background: #f2f7f1; border-color: #c5dec2; color: #2b5c34; }
+
+button.btn, .btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background .15s, border-color .15s, transform .08s, box-shadow .15s;
+}
+.btn:hover:not(:disabled) { background: var(--panel-soft); border-color: #d6cfc2; }
+.btn:active:not(:disabled) { transform: translateY(0.5px); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(13, 148, 136, .25);
+}
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { background: var(--panel-tint); color: var(--text); }
+.btn.soft { background: var(--accent-soft); border-color: var(--accent-line); color: #0b5d57; font-weight: 600; }
+.btn.soft:hover { background: #d6f0ed; }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { background: var(--coral-soft); border-color: var(--coral-line); }
+.btn.sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+
+/* ---------- Main Workspace ---------- */
+main {
+  padding: 16px 20px 32px;
+  max-width: 1720px;
+  margin: 0 auto;
+}
+section[hidden] { display: none; }
+
+/* ---------- Aruba Live Operations Pulse Strip ---------- */
+.pulse-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.pulse-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 13px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color .15s, box-shadow .15s, transform .12s;
+  min-width: 0;
+}
+.pulse-item.clickable { cursor: pointer; }
+.pulse-item.clickable:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.pulse-item.alert {
+  background: linear-gradient(180deg, #fffbfa 0%, #fff4f2 100%);
+  border-color: var(--coral-line);
+}
+.pulse-item.amber {
+  background: linear-gradient(180deg, #fffdf7 0%, #fef8e7 100%);
+  border-color: #efd192;
+}
+.pulse-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pulse-val {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.015em;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pulse-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mini-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--panel-tint);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.mini-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width .3s ease;
+}
+
+/* ---------- Cards & Controls ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+}
+.card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.muted { color: var(--muted); }
+.subtle { color: var(--subtle); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  box-shadow: var(--shadow-xs);
+}
+.search-box {
+  position: relative;
+  flex: 0 1 240px;
+  min-width: 180px;
+}
+.search-box input[type="search"],
+.search-box input {
+  width: 100%;
+  padding: 6px 10px 6px 32px;
+  font-size: 13px;
+  background: var(--panel-soft);
+}
+.search-box svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--subtle);
+  pointer-events: none;
+}
+
+.chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.chip {
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all .15s;
+}
+.chip:hover { border-color: #cfc8ba; color: var(--text); }
+.chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: #0b5d57;
+  font-weight: 600;
+}
+.chip .cnt { font-size: 11px; opacity: .75; font-variant-numeric: tabular-nums; }
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.sw {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  flex: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+/* ---------- Calendar Grid ---------- */
+.cal-wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+table.cal {
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+.cal th, .cal td {
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  height: 36px;
+  padding: 0;
+}
+.cal thead th {
+  width: 36px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  background: var(--panel);
+  border-bottom-color: var(--line);
+}
+.cal thead th.we { background: var(--panel-soft); }
+.cal thead th.today { background: var(--coral-soft); color: var(--coral-text); }
+.cal thead th.mhead {
+  text-align: left;
+  padding: 10px 14px;
+  height: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(90deg, var(--panel) 0%, var(--panel-soft) 100%);
+}
+.cal thead th.mhead .mmeta {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 10px;
+}
+.cal thead th.corner {
+  vertical-align: bottom;
+  padding: 0 12px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--panel);
+}
+.cal thead th.day { height: 42px; line-height: 1.15; padding-top: 2px; }
+.cal thead .wd {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--subtle);
+}
+.cal thead th.we .wd { color: var(--muted); }
+.cal thead .dn {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2px auto 0;
+  width: 22px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 99px;
+}
+.cal thead th.today .dn { background: var(--coral); color: #fff; font-weight: 700; }
+
+/* Daily Occupancy & Turnover micro-row */
+.cal thead tr.pulse-row th {
+  height: 22px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel-soft);
+  color: var(--muted);
+  position: relative;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.cal thead tr.pulse-row th:hover { background: var(--accent-soft); color: var(--accent-hover); }
+.cal thead tr.pulse-row th.corner-sub {
+  text-align: left;
+  padding-left: 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--subtle);
+  cursor: default;
+  background: var(--panel-soft);
+}
+.cal thead tr.pulse-row .day-occ-bar {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.cal thead tr.pulse-row .day-occ-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.cal thead tr.pulse-row .turn-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--coral);
+  vertical-align: top;
+  margin-left: 1px;
+}
+
+.cal th.wk, .cal td.wk { border-left: 1px solid #d9d3c6; }
+.cal .unit {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  text-align: left;
+  padding: 4px 12px;
+  z-index: 2;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+}
+.cal tbody tr:hover .unit { background: var(--panel-soft); }
+.cal tbody .unit:hover .u-name { color: var(--accent-hover); }
+.u-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.2;
+}
+.u-name {
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.u-rate {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.u-line2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--subtle);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.u-star { color: #c48313; font-weight: 600; }
+.u-tag {
+  background: var(--panel-tint);
+  color: var(--muted);
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.u-tag.pool { background: var(--accent-soft); color: #0c6b64; }
+
+.cal tr.bld td {
+  background: var(--panel-tint);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding: 6px 12px;
+  height: auto;
+  position: sticky;
+  left: 0;
+}
+.cal td.empty { cursor: cell; transition: background .1s; }
+.cal td.empty.we { background: rgba(248, 246, 241, .65); }
+.cal td.empty:hover { background: var(--accent-soft); }
+.cal td.today { background: var(--coral-soft); }
+.cal td.bk, .cal td.gp { padding: 3px 2px; cursor: pointer; }
+
+.bar {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px;
+  border-radius: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: filter .12s, transform .1s, box-shadow .12s;
+}
+.cal td.bk:hover .bar, .cal td.gp:hover .bar {
+  filter: brightness(.97);
+  box-shadow: 0 2px 5px rgba(22, 48, 53, .1);
+}
+.bk .bar {
+  background: var(--booked);
+  border: 1px solid var(--booked-line);
+  color: var(--booked-text);
+  font-weight: 500;
+}
+.bk .bar.direct {
+  background: var(--direct);
+  border-color: var(--direct-line);
+  color: var(--direct-text);
+}
+.bk .bar.open-l { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-style: dashed; }
+.bk .bar.open-r { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-style: dashed; }
+.bk .bar .g { flex: 1; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+.bk .bar .est {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gap-text);
+  background: rgba(254, 247, 224, .9);
+  border-radius: 4px;
+  padding: 0 3px;
+  flex: none;
+}
+.gp .bar {
+  background: var(--gap);
+  border: 1px dashed var(--gap-line);
+  color: var(--gap-text);
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* ---------- Tables ---------- */
+table.list { width: 100%; border-collapse: collapse; }
+.list th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--panel-soft);
+}
+.list th, .list td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.list tbody tr:hover { background: var(--panel-soft); }
+.list td.num, .list th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.list tr.past { opacity: .48; }
+.list tr.total-row td { font-weight: 700; background: var(--panel-soft); border-top: 1px solid var(--line); }
+
+/* ---------- Cleaning ---------- */
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.crew-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.crew-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.crew-name-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.crew-name-input {
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  width: 140px;
+}
+.crew-name-input:hover, .crew-name-input:focus {
+  border-color: var(--line);
+  background: var(--panel-soft);
+  outline: none;
+}
+.crew-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.day { margin-bottom: 14px; padding: 14px 16px; }
+.day.is-today { border-color: var(--coral-line); background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%); }
+.day-head {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.day-head-left {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.day-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.load {
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  background: var(--panel-soft);
+  border: 1px solid var(--line-soft);
+  padding: 2px 8px 2px 4px;
+  border-radius: 99px;
+}
+.job {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 290px) 1fr 165px;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 4px;
+  border-top: 1px solid var(--line-soft);
+}
+.job.is-turn { background: rgba(254, 247, 224, .35); margin: 0 -8px; padding: 9px 12px; border-radius: 8px; }
+.job.done { opacity: .62; }
+.job.done .what { text-decoration: line-through; color: var(--muted); }
+.job-unit { display: flex; flex-direction: column; min-width: 0; }
+.job-unit strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.job-unit .sub { font-size: 11px; color: var(--muted); display: flex; gap: 5px; align-items: center; margin-top: 1px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--muted);
+  margin-right: 7px;
+  white-space: nowrap;
+}
+.tag.turn { border-color: var(--coral-line); color: var(--coral-text); background: var(--coral-soft); }
+.tag.in { border-color: var(--accent-line); color: #0c5d58; background: var(--accent-soft); }
+.tag.out { border-color: #d7d2c6; color: var(--muted); background: var(--panel-tint); }
+.tag.warn { border-color: #e8be6c; color: var(--gap-text); background: var(--gap); }
+.tag.ok { border-color: #a7f3d0; color: var(--ok); background: var(--ok-soft); }
+
+select, input[type="text"], input[type="date"], input[type="number"], input[type="search"], input:not([type]) {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-box input[type="search"],
+.search-box input {
+  padding-left: 32px;
+  background: var(--panel-soft);
+}
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, .12);
+}
+input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+
+/* ---------- Revenue & KPIs ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xs);
+}
+.kpi .l { color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.kpi .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; letter-spacing: -.02em; }
+.kpi .s { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.occ {
+  display: inline-block;
+  height: 7px;
+  background: linear-gradient(90deg, var(--accent) 0%, #2dd4bf 100%);
+  border-radius: 99px;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.delta-pos { color: var(--ok); font-size: 11px; font-weight: 600; }
+.delta-neg { color: var(--coral); font-size: 11px; font-weight: 600; }
+
+.callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-line);
+  background: linear-gradient(90deg, #effaf8 0%, #faf8f2 100%);
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.callout.amber {
+  border-color: #ecd08e;
+  background: linear-gradient(90deg, #fffaf0 0%, #fffdf8 100%);
+}
+
+/* ---------- Dialogs ---------- */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 22px 24px;
+  width: min(480px, calc(100vw - 32px));
+  box-shadow: var(--shadow-md);
+}
+dialog::backdrop { background: rgba(22, 48, 53, .28); backdrop-filter: blur(3px); }
+dialog h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+dialog .dlg-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+dialog form { display: flex; flex-direction: column; gap: 11px; }
+dialog select { max-width: 100%; }
+.lang-sel { width: auto; padding: 5px 8px; font-size: 13px; }
+dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+dialog .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+dialog dl { display: grid; grid-template-columns: 112px 1fr; gap: 9px 12px; margin: 0 0 12px; align-items: baseline; }
+dialog dt { color: var(--muted); font-size: 12px; font-weight: 600; }
+dialog dd { margin: 0; font-size: 13.5px; }
+.err { color: var(--danger); font-size: 12.5px; min-height: 1em; margin-top: 4px; }
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+  z-index: 30;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--shadow-md);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  header { padding: 10px 12px; }
+  main { padding: 12px 12px 24px; }
+  .header-right { margin-left: 0; width: 100%; justify-content: space-between; }
+  .cal .unit { width: 165px; min-width: 165px; max-width: 165px; }
+  .job { grid-template-columns: 24px 1fr; }
+  .job .who { grid-column: 2; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M2 16c2.2-1.6 4.4-1.6 6.6 0 2.2 1.6 4.4 1.6 6.6 0 2.2-1.6 4.4-1.6 6.8 0"/>
+        <path d="M4 20c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 4 0"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1 class="brand-title">
+        Aruba Stays
+        <span class="demo-pill" id="demoBadge" hidden title="Bookings come from a simulated Airbnb">DEMO DATA</span>
+      </h1>
+      <div class="brand-sub">
+        <span class="live-dot"></span>
+        <span>Eagle Beach · Oranjestad</span>
+        <span>·</span>
+        <span id="arubaClock">AST</span>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Primary">
+    <button data-tab="calendar" class="active">Calendar</button>
+    <button data-tab="cleaning">Cleaning</button>
+    <button data-tab="gaps">Gaps <span class="badge" id="gapCount"></span></button>
+    <button data-tab="revenue">Revenue</button>
+    <button data-tab="feeds">Feeds</button>
+  </nav>
+
+  <div class="header-right">
+    <span class="season-pill season-high" id="seasonPill" title="Aruba tourism seasonality for the selected month"></span>
+    <div class="month">
+      <button class="btn" id="prev" aria-label="Previous month">‹</button>
+      <strong id="monthLabel"></strong>
+      <button class="btn" id="next" aria-label="Next month">›</button>
+      <button class="btn" id="thisMonth">Today</button>
+    </div>
+    <button class="btn" id="syncNow" title="Pull new bookings from every calendar feed" data-i18n="⟳ Sync">⟳ Sync</button>
+    <button class="btn primary" id="newBooking">+ Booking</button>
+    <select id="langSel" class="lang-sel" aria-label="Language"></select>
+  </div>
+</header>
+
+<main>
+  <!-- Live Aruba Today Operations Pulse -->
+  <div class="pulse-strip" id="pulseStrip" aria-label="Today in Aruba"></div>
+
+  <!-- CALENDAR -->
+  <section id="calendar">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="calSearch" placeholder="Filter rooms, amenities, guest…">
+      </div>
+      <div class="chips" id="calChips"></div>
+      <select id="calBuilding" hidden aria-label="Filter by building"></select>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="cal-wrap"><table class="cal" id="cal"></table></div>
+  </section>
+
+  <!-- CLEANING -->
+  <section id="cleaning" hidden>
+    <div class="toolbar">
+      <div class="chips" id="cleanPresets">
+        <button class="chip" data-days="0">Today</button>
+        <button class="chip" data-days="1">Tomorrow</button>
+        <button class="chip active" data-days="6">Next 7 days</button>
+        <button class="chip" data-days="13">Next 14 days</button>
+      </div>
+      <div class="row" style="gap:8px;align-items:center;margin-left:auto">
+        <label style="flex-direction:row;align-items:center;gap:6px">From <input type="date" id="cFrom"></label>
+        <label style="flex-direction:row;align-items:center;gap:6px">To <input type="date" id="cTo"></label>
+        <select id="cleanWho" aria-label="Filter by cleaner"></select>
+        <label style="flex-direction:row;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="hideDone"> Hide done</label>
+      </div>
+    </div>
+    <div class="crew-grid" id="crewCards"></div>
+    <div id="days"></div>
+  </section>
+
+  <!-- GAPS -->
+  <section id="gaps" hidden>
+    <div class="kpis" id="gapKpis"></div>
+    <div class="callout amber" id="gapCallout"></div>
+    <div class="toolbar">
+      <div class="chips" id="gapChips">
+        <button class="chip active" data-gf="all">All upcoming</button>
+        <button class="chip" data-gf="soon">Next 14 days</button>
+        <button class="chip" data-gf="1">1 night</button>
+        <button class="chip" data-gf="2">2 nights</button>
+        <button class="chip" data-gf="3">3 nights</button>
+      </div>
+      <label class="muted" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+        <input type="checkbox" id="showPast"> Show past gaps
+      </label>
+    </div>
+    <div class="card" style="overflow-x:auto;padding:0"><table class="list" id="gapTable"></table></div>
+  </section>
+
+  <!-- FEEDS -->
+  <section id="feeds" hidden>
+    <div class="card" id="demoCard"></div>
+    <div class="card">
+      <h3>Add a calendar feed</h3>
+      <p class="muted" style="margin-top:0;max-width:780px" data-i18n-html="feedHelp"></p>
+      <form id="feedForm" class="row">
+        <label>Unit <select name="unit_id" required></select></label>
+        <label style="flex:1;min-width:260px">Feed link (.ics) <input name="url" required placeholder="https://www.airbnb.com/calendar/ical/…"></label>
+        <button class="btn primary" type="submit">Add &amp; sync</button>
+      </form>
+      <div class="err" id="feedErr"></div>
+    </div>
+    <div class="card" style="overflow-x:auto;padding:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-soft)">
+        <div class="muted" id="feedNote" style="font-size:13px"></div>
+        <div class="search-box" style="flex:0 1 220px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="feedSearch" placeholder="Filter feeds…">
+        </div>
+      </div>
+      <table class="list" id="feedTable"></table>
+    </div>
+  </section>
+
+  <!-- REVENUE -->
+  <section id="revenue" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="callout amber" id="estNote" hidden></div>
+    <div class="card">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0">12-month revenue &amp; occupancy</h3>
+        <span class="muted" style="font-size:12px">Click any month bar to inspect that month</span>
+      </div>
+      <div id="chart"></div>
+    </div>
+    <div class="grid2">
+      <div class="card" style="overflow-x:auto;padding:0">
+        <div style="padding:14px 16px 10px"><h3 style="margin:0">By building</h3></div>
+        <table class="list" id="bldTable"></table>
+      </div>
+      <div class="card" style="overflow-x:auto;padding:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;flex-wrap:wrap">
+          <h3 style="margin:0">By unit</h3>
+          <input type="search" id="revUnitSearch" placeholder="Filter units…" style="width:170px;padding:4px 9px;font-size:12px">
+        </div>
+        <table class="list" id="unitTable"></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- New Booking Dialog -->
+<dialog id="addDlg">
+  <h2>New booking</h2>
+  <div class="dlg-sub">Standard Aruba check-in 3:00 PM · check-out 11:00 AM AST</div>
+  <form id="addForm" method="dialog">
+    <label>Unit <select name="unit_id" required></select></label>
+    <label>Guest name <input name="guest" required placeholder="e.g. Van der Berg"></label>
+    <div class="row">
+      <label style="flex:1">Check-in <input type="date" name="check_in" required></label>
+      <label style="flex:1">Check-out <input type="date" name="check_out" required></label>
+    </div>
+    <div class="row">
+      <label style="flex:1">Total price (USD) <input type="number" name="total" min="0" step="1"></label>
+      <label style="flex:1">Source <select name="source"><option>Airbnb</option><option value="Direct">Direct</option><option>Booking.com</option><option>VRBO</option></select></label>
+    </div>
+    <div class="muted" id="addHint" style="font-size:12.5px"></div>
+    <div class="err" id="addErr"></div>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save &amp; assign cleaners</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Booking Detail Dialog -->
+<dialog id="bkDlg">
+  <h2 id="bkTitle"></h2>
+  <div class="dlg-sub" id="bkSub"></div>
+  <dl id="bkInfo"></dl>
+  <div class="err" id="bkErr"></div>
+  <div class="actions">
+    <button class="btn danger" id="bkDelete" style="margin-right:auto">Delete booking</button>
+    <button class="btn" data-close>Close</button>
+  </div>
+</dialog>
+
+<!-- Edit Room Dialog -->
+<dialog id="unitDlg">
+  <h2>Edit room</h2>
+  <div class="dlg-sub" id="unitSub"></div>
+  <form id="unitForm" method="dialog">
+    <label>Room name <input name="name" required maxlength="80"></label>
+    <label>Building / Complex <input name="building" list="buildingList" placeholder="e.g. Eagle Beach Villas, Superfood Studios"></label>
+    <datalist id="buildingList"></datalist>
+    <label>Base nightly rate (USD) <input name="base_rate" type="number" min="0" step="1" required></label>
+    <div class="muted" id="unitInfo" style="font-size:12.5px"></div>
+    <div class="err" id="unitErr"></div>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save room</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ---------- Languages ----------
+// Every row: [English, Nederlands, Español, Papiamento]. English is the key.
+// A phrase missing here shows in English. {name} placeholders are filled in by t().
+const LANGS = {
+  en: { label: "English", locale: "en-US" },
+  nl: { label: "Nederlands", locale: "nl-AW" },
+  es: { label: "Español", locale: "es" },
+  pap: { label: "Papiamento", locale: "nl-AW" }, // browsers have no Papiamento dates; see PAP below
+};
+const PHRASES = [
+  // header and tabs
+  ["DEMO DATA", "DEMODATA", "DATOS DEMO", "DATO DI DEMO"],
+  ["Bookings come from a simulated Airbnb", "Boekingen komen van een nagebootste Airbnb", "Las reservas vienen de un Airbnb simulado", "E reservacionnan ta bini di un Airbnb simulá"],
+  ["Calendar", "Kalender", "Calendario", "Kalender"],
+  ["Cleaning", "Schoonmaak", "Limpieza", "Limpiesa"],
+  ["Gaps", "Gaten", "Huecos", "Buraco"],
+  ["Revenue", "Omzet", "Ingresos", "Entrada"],
+  ["Feeds", "Feeds", "Feeds", "Feeds"],
+  ["Language", "Taal", "Idioma", "Idioma"],
+  ["Aruba tourism seasonality for the selected month", "Toeristenseizoen op Aruba voor de gekozen maand", "Temporada turística de Aruba para el mes elegido", "Temporada turistico di Aruba pa e luna scogí"],
+  ["Previous month", "Vorige maand", "Mes anterior", "Luna anterior"],
+  ["Next month", "Volgende maand", "Mes siguiente", "Siguiente luna"],
+  ["Today", "Vandaag", "Hoy", "Awe"],
+  ["Pull new bookings from every calendar feed", "Haal nieuwe boekingen op uit elke kalenderfeed", "Traer reservas nuevas de cada feed de calendario", "Haña reservacionnan nobo di tur feed di kalender"],
+  ["⟳ Sync", "⟳ Synchroniseren", "⟳ Sincronizar", "⟳ Sincronisá"],
+  ["Syncing…", "Bezig…", "Sincronizando…", "Sincronisando…"],
+  ["+ Booking", "+ Boeking", "+ Reserva", "+ Reservacion"],
+
+  // pulse strip
+  ["Today in Aruba", "Vandaag op Aruba", "Hoy en Aruba", "Awe na Aruba"],
+  ["View today on calendar", "Vandaag in de kalender bekijken", "Ver hoy en el calendario", "Mira awe den kalender"],
+  ["In-House Tonight", "Bezet vannacht", "Ocupadas esta noche", "Ocupá awe nochi"],
+  ["/ {n} units", "/ {n} units", "/ {n} unidades", "/ {n} unidad"],
+  ["View today's arrivals and departures", "Aankomsten en vertrekken van vandaag", "Ver llegadas y salidas de hoy", "Mira esnan cu ta yega y sali awe"],
+  ["Today's Flow", "Vandaag in/uit", "Movimiento de hoy", "Drenta y sali awe"],
+  ["in", "in", "entran", "drenta"],
+  ["out", "uit", "salen", "sali"],
+  ["{date} in Aruba", "{date} op Aruba", "{date} en Aruba", "{date} na Aruba"],
+  ["Same-day check-out & check-in turnovers", "Wissels: vertrek en aankomst op dezelfde dag", "Cambios: salida y llegada el mismo día", "Cambio: sali y drenta mesun dia"],
+  ["Turnovers", "Wissels", "Cambios", "Cambio"],
+  ["same-day", "zelfde dag", "mismo día", "mesun dia"],
+  ["Tightest island turnaround", "Krapste wissels van het eiland", "Los cambios más ajustados", "E cambionan mas apretá"],
+  ["No same-day turnovers today", "Vandaag geen wissels", "Hoy no hay cambios", "Awe no tin cambio"],
+  ["Open today's cleaning schedule", "Schoonmaakplanning van vandaag openen", "Abrir la limpieza de hoy", "Habri e limpiesa di awe"],
+  ["Cleaning Today", "Schoonmaak vandaag", "Limpieza hoy", "Limpiesa awe"],
+  ["{done}/{total} done", "{done}/{total} klaar", "{done}/{total} hechas", "{done}/{total} kla"],
+  ["All clear", "Niets te doen", "Nada pendiente", "Nada pa haci"],
+  ["No crew", "Geen schoonmakers", "Sin equipo", "No tin hende"],
+  ["Review 1–3 night gap pricing opportunities", "Bekijk gaten van 1–3 nachten om de prijs te verlagen", "Revisar huecos de 1–3 noches para bajar el precio", "Mira buraconan di 1–3 anochi pa baha e preis"],
+  ["Fillable Gaps", "Te vullen gaten", "Huecos por llenar", "Buraco pa yena"],
+  ["{n} open", "{n} open", "{n} abiertos", "{n} habri"],
+  ["{n} empty nights (1–3n)", "{n} lege nachten (1–3n)", "{n} noches vacías (1–3n)", "{n} anochi bashí (1–3n)"],
+  ["Manage Airbnb & iCal calendar feeds", "Airbnb- en iCal-kalenderfeeds beheren", "Gestionar feeds de calendario de Airbnb e iCal", "Maneha feednan di kalender di Airbnb y iCal"],
+  ["Calendar Feeds", "Kalenderfeeds", "Feeds de calendario", "Feed di kalender"],
+  ["1 issue", "1 probleem", "1 problema", "1 problema"],
+  ["{n} issues", "{n} problemen", "{n} problemas", "{n} problema"],
+  ["Live", "Actief", "Activo", "Activo"],
+  ["Synced {when}", "Gesynchroniseerd {when}", "Sincronizado {when}", "Sincronisá {when}"],
+  ["Never", "Nooit", "Nunca", "Nunca"],
+  ["Just now", "Zojuist", "Ahora mismo", "Awor aki"],
+  ["{n}m ago", "{n} min geleden", "hace {n} min", "{n} min pasá"],
+  ["{n}h ago", "{n} uur geleden", "hace {n} h", "{n} ora pasá"],
+  ["{n}d ago", "{n} dagen geleden", "hace {n} días", "{n} dia pasá"],
+
+  // seasons
+  ["High Season", "Hoogseizoen", "Temporada alta", "Temporada halto"],
+  ["Trade Wind Summer", "Passaatzomer", "Verano de alisios", "Zomer di biento alisio"],
+  ["Shoulder Season", "Tussenseizoen", "Temporada media", "Temporada mediano"],
+  ["Dec–Apr peak demand near Eagle Beach — hold firm on base rates; fill only tight 1–2n gaps.",
+    "Dec–apr drukste periode bij Eagle Beach. Houd de basisprijs vast en vul alleen korte gaten van 1–2 nachten.",
+    "Dic–abr máxima demanda cerca de Eagle Beach. Mantén la tarifa base y llena solo huecos cortos de 1–2 noches.",
+    "Dec–apr e tempo mas druk serca Eagle Beach. Tene e preis basico y yena solamente buraco cortico di 1–2 anochi."],
+  ["May–Aug steady island traffic — competitive 2–3n gap pricing keeps occupancy high.",
+    "Mei–aug rustig maar stabiel. Scherpe prijzen voor gaten van 2–3 nachten houden de bezetting hoog.",
+    "May–ago movimiento estable. Precios competitivos en huecos de 2–3 noches mantienen alta la ocupación.",
+    "Mei–aug movimento stabil. Preis competitivo pa buraco di 2–3 anochi ta tene e ocupacion halto."],
+  ["Sep–Nov quieter window — proactive gap discounts & direct bookings maximize RevPAR.",
+    "Sep–nov rustigere periode. Kortingen op gaten en directe boekingen halen het meeste uit RevPAR.",
+    "Sep–nov época más tranquila. Descuentos en huecos y reservas directas maximizan el RevPAR.",
+    "Sep–nov tempo mas trankil. Rebaha pa buraco y reservacion directo ta saca mas RevPAR."],
+  ["{season} in Aruba:", "{season} op Aruba:", "{season} en Aruba:", "{season} na Aruba:"],
+
+  // room types and features
+  ["Studio", "Studio", "Estudio", "Studio"],
+  ["1BR", "1 slk", "1 hab", "1 kamber"],
+  ["Apt", "App", "Apto", "Apt"],
+  ["Villa", "Villa", "Villa", "Villa"],
+  ["Plunge Pool", "Dompelbad", "Piscina pequeña", "Piscina chikito"],
+  ["Pool", "Zwembad", "Piscina", "Piscina"],
+  ["BBQ", "BBQ", "Parrilla", "BBQ"],
+  ["Superfood", "Superfood", "Superfood", "Superfood"],
+  ["Hammock", "Hangmat", "Hamaca", "Hamaca"],
+  ["Unassigned", "Niet toegewezen", "Sin asignar", "No asigná"],
+
+  // calendar
+  ["Filter rooms, amenities, guest…", "Zoek kamer, voorziening, gast…", "Buscar habitación, servicio, huésped…", "Busca kamber, facilidad, huesped…"],
+  ["Filter by building", "Filter op gebouw", "Filtrar por edificio", "Filtra pa edificio"],
+  ["All", "Alle", "Todas", "Tur"],
+  ["Studios", "Studio's", "Estudios", "Studio"],
+  ["1 Bedroom", "1 slaapkamer", "1 habitación", "1 kamber di drumi"],
+  ["Apartments", "Appartementen", "Apartamentos", "Apartamento"],
+  ["Has Gaps", "Met gaten", "Con huecos", "Cu buraco"],
+  ["Active Today", "Vandaag actief", "Activas hoy", "Activo awe"],
+  ["All buildings ({n})", "Alle gebouwen ({n})", "Todos los edificios ({n})", "Tur edificio ({n})"],
+  ["Airbnb / Feed", "Airbnb / feed", "Airbnb / feed", "Airbnb / feed"],
+  ["Direct", "Direct", "Directa", "Directo"],
+  ["{min}–{max}n gap (click to book)", "Gat van {min}–{max}n (klik om te boeken)", "Hueco de {min}–{max}n (clic para reservar)", "Buraco di {min}–{max}n (klik pa reserva)"],
+  ["Est. price", "Geschatte prijs", "Precio estimado", "Preis calculá"],
+  ["Move-in (left) / Move-out (right):", "Aankomst (links) / vertrek (rechts):", "Llegada (izq.) / salida (der.):", "Drenta (robes) / sali (drechi):"],
+  ["Click room to edit · click empty night to book", "Klik op een kamer om te wijzigen · klik op een lege nacht om te boeken", "Clic en la habitación para editar · clic en una noche libre para reservar", "Klik riba kamber pa cambia · klik riba anochi bashí pa reserva"],
+  ["{n} rooms", "{n} kamers", "{n} habitaciones", "{n} kamber"],
+  ["{n} of {total} rooms", "{n} van {total} kamers", "{n} de {total} habitaciones", "{n} di {total} kamber"],
+  ["<b>{pct}</b> booked", "<b>{pct}</b> geboekt", "<b>{pct}</b> reservado", "<b>{pct}</b> reservá"],
+  ["Aruba Units", "Units op Aruba", "Unidades en Aruba", "Unidad na Aruba"],
+  ["Booked units per night (click a day to view its cleaning schedule)", "Geboekte units per nacht (klik op een dag voor de schoonmaakplanning)", "Unidades reservadas por noche (clic en un día para ver la limpieza)", "Unidad reservá pa anochi (klik riba un dia pa mira e limpiesa)"],
+  ["Daily load · ⚡ turns", "Bezetting · ⚡ wissels", "Ocupación · ⚡ cambios", "Ocupacion · ⚡ cambio"],
+  ["{date}: {occ}/{units} occupied ({pct}) · {ins} check-ins, {outs} check-outs, {turns} turnovers. Click to view cleaning.",
+    "{date}: {occ}/{units} bezet ({pct}) · {ins} aankomsten, {outs} vertrekken, {turns} wissels. Klik voor de schoonmaak.",
+    "{date}: {occ}/{units} ocupadas ({pct}) · {ins} llegadas, {outs} salidas, {turns} cambios. Clic para ver la limpieza.",
+    "{date}: {occ}/{units} ocupá ({pct}) · {ins} drenta, {outs} sali, {turns} cambio. Klik pa mira e limpiesa."],
+  ["Base {rate}/night", "Basis {rate}/nacht", "Base {rate}/noche", "Basico {rate}/anochi"],
+  ["★{rating} ({n} reviews)", "★{rating} ({n} reviews)", "★{rating} ({n} reseñas)", "★{rating} ({n} opinion)"],
+  ["Click to edit room", "Klik om de kamer te wijzigen", "Clic para editar la habitación", "Klik pa cambia e kamber"],
+  ["{n}n", "{n}n", "{n}n", "{n}n"],
+  ["/n", "/n", "/n", "/n"],
+  [" · estimated from feed", " · geschat uit feed", " · estimado del feed", " · calculá for di feed"],
+  ["Move-in: {a} · Move-out: {b}", "Aankomst: {a} · Vertrek: {b}", "Llegada: {a} · Salida: {b}", "Drenta: {a} · Sali: {b}"],
+  ["Estimated price from iCal feed", "Geschatte prijs uit iCal-feed", "Precio estimado del feed iCal", "Preis calculá for di feed iCal"],
+  ["{n}-night gap · suggested {rate}/night (−{pct} off {base}). Click to book.",
+    "Gat van {n} nachten · advies {rate}/nacht (−{pct} op {base}). Klik om te boeken.",
+    "Hueco de {n} noches · sugerido {rate}/noche (−{pct} sobre {base}). Clic para reservar.",
+    "Buraco di {n} anochi · sugerí {rate}/anochi (−{pct} riba {base}). Klik pa reserva."],
+  ["No rooms match this filter. Try clearing the search or choosing All.", "Geen kamers gevonden. Wis de zoekterm of kies Alle.", "Ninguna habitación coincide. Borra la búsqueda o elige Todas.", "No tin kamber cu ta cuadra. Borra e busqueda of scoge Tur."],
+
+  // booking dialog
+  ["New booking", "Nieuwe boeking", "Nueva reserva", "Reservacion nobo"],
+  ["Standard Aruba check-in 3:00 PM · check-out 11:00 AM AST", "Aankomst 15:00 · vertrek 11:00 (Aruba-tijd)", "Llegada 3:00 PM · salida 11:00 AM (hora de Aruba)", "Drenta 3:00 PM · sali 11:00 AM (ora di Aruba)"],
+  ["Unit", "Unit", "Unidad", "Unidad"],
+  ["Guest name", "Naam gast", "Nombre del huésped", "Nomber di huesped"],
+  ["e.g. Van der Berg", "bijv. Van der Berg", "p. ej. Van der Berg", "por ehempel Van der Berg"],
+  ["Check-in", "Aankomst", "Llegada", "Drenta"],
+  ["Check-out", "Vertrek", "Salida", "Sali"],
+  ["Total price (USD)", "Totaalprijs (USD)", "Precio total (USD)", "Preis total (USD)"],
+  ["Source", "Bron", "Origen", "Fuente"],
+  ["Cancel", "Annuleren", "Cancelar", "Kansela"],
+  ["Save & assign cleaners", "Opslaan en schoonmakers toewijzen", "Guardar y asignar limpieza", "Warda y asigna limpiadó"],
+  ["Delete booking", "Boeking verwijderen", "Eliminar reserva", "Kita reservacion"],
+  ["Close", "Sluiten", "Cerrar", "Sera"],
+  ["vs base", "t.o.v. basis", "vs. base", "vs. basico"],
+  ["Open Airbnb listing ↗", "Airbnb-advertentie openen ↗", "Abrir anuncio en Airbnb ↗", "Habri anuncio na Airbnb ↗"],
+  ["Done", "Klaar", "Hecho", "Kla"],
+  ["Building", "Gebouw", "Edificio", "Edificio"],
+  ["Stay", "Verblijf", "Estancia", "Estadia"],
+  ["1 night", "1 nacht", "1 noche", "1 anochi"],
+  ["{n} nights", "{n} nachten", "{n} noches", "{n} anochi"],
+  ["2 nights", "2 nachten", "2 noches", "2 anochi"],
+  ["3 nights", "3 nachten", "3 noches", "3 anochi"],
+  ["Guest", "Gast", "Huésped", "Huesped"],
+  ["Total payout", "Totale uitbetaling", "Pago total", "Pago total"],
+  ["estimated", "geschat", "estimado", "calculá"],
+  ["confirmed", "bevestigd", "confirmado", "confirmá"],
+  ["{rate}/night", "{rate}/nacht", "{rate}/noche", "{rate}/anochi"],
+  ["Synced from {src} iCal. Typing the real payout saves it across future syncs.", "Uit {src} iCal. Vul het echte bedrag in; het blijft bewaard bij volgende synchronisaties.", "Sincronizado desde {src} iCal. Escribe el pago real y se mantiene en futuras sincronizaciones.", "Sincronisá for di {src} iCal. Skirbi e pago real y e ta keda warda pa siguiente sincronisacion."],
+  ["Move-in prep", "Klaarmaken voor aankomst", "Preparar llegada", "Prepara pa drenta"],
+  ["Move-out clean", "Schoonmaak na vertrek", "Limpieza de salida", "Limpiesa despues di sali"],
+  ["Delete {guest}'s booking in {unit}? Its cleaning jobs are removed too.", "Boeking van {guest} in {unit} verwijderen? De schoonmaakklussen gaan ook weg.", "¿Eliminar la reserva de {guest} en {unit}? También se borran sus limpiezas.", "Kita e reservacion di {guest} na {unit}? Su trabounan di limpiesa ta bai tambe."],
+  ["Booking deleted", "Boeking verwijderd", "Reserva eliminada", "Reservacion kitá"],
+  ["Saved", "Opgeslagen", "Guardado", "Wardá"],
+  ["Gap price −{pct}", "Gatprijs −{pct}", "Precio de hueco −{pct}", "Preis di buraco −{pct}"],
+  ["Base rate", "Basisprijs", "Tarifa base", "Preis basico"],
+  ["Saved. ", "Opgeslagen. ", "Guardado. ", "Wardá. "],
+  ["Move-in", "Aankomst", "Llegada", "Drenta"],
+  ["Move-out", "Vertrek", "Salida", "Sali"],
+  ["unassigned", "niet toegewezen", "sin asignar", "no asigná"],
+
+  // room dialog
+  ["Edit room", "Kamer wijzigen", "Editar habitación", "Cambia kamber"],
+  ["Room name", "Naam kamer", "Nombre de la habitación", "Nomber di kamber"],
+  ["Building / Complex", "Gebouw / complex", "Edificio / complejo", "Edificio / complex"],
+  ["e.g. Eagle Beach Villas, Superfood Studios", "bijv. Eagle Beach Villas, Superfood Studios", "p. ej. Eagle Beach Villas, Superfood Studios", "por ehempel Eagle Beach Villas, Superfood Studios"],
+  ["Base nightly rate (USD)", "Basisprijs per nacht (USD)", "Tarifa base por noche (USD)", "Preis basico pa anochi (USD)"],
+  ["Save room", "Kamer opslaan", "Guardar habitación", "Warda kamber"],
+  ["Airbnb listing:", "Airbnb-advertentie:", "Anuncio en Airbnb:", "Anuncio na Airbnb:"],
+  ["Room saved", "Kamer opgeslagen", "Habitación guardada", "Kamber wardá"],
+
+  // cleaning
+  ["Tomorrow", "Morgen", "Mañana", "Mañan"],
+  ["Next 7 days", "Komende 7 dagen", "Próximos 7 días", "Siguiente 7 dia"],
+  ["Next 14 days", "Komende 14 dagen", "Próximos 14 días", "Siguiente 14 dia"],
+  ["From", "Van", "Desde", "Di"],
+  ["To", "Tot", "Hasta", "Te"],
+  ["Filter by cleaner", "Filter op schoonmaker", "Filtrar por limpiador", "Filtra pa limpiadó"],
+  ["Hide done", "Klaar verbergen", "Ocultar hechas", "Skonde esnan kla"],
+  ["All crew ({n})", "Alle schoonmakers ({n})", "Todo el equipo ({n})", "Tur limpiadó ({n})"],
+  ["Click to rename cleaner", "Klik om de naam te wijzigen", "Clic para cambiar el nombre", "Klik pa cambia e nomber"],
+  ["1 job", "1 klus", "1 trabajo", "1 trabou"],
+  ["{n} jobs", "{n} klussen", "{n} trabajos", "{n} trabou"],
+  ["<b>{done}</b> / {total} completed", "<b>{done}</b> / {total} klaar", "<b>{done}</b> / {total} hechos", "<b>{done}</b> / {total} kla"],
+  ["⚡ 1 turnover", "⚡ 1 wissel", "⚡ 1 cambio", "⚡ 1 cambio"],
+  ["⚡ {n} turnovers", "⚡ {n} wissels", "⚡ {n} cambios", "⚡ {n} cambio"],
+  ["Copy formatted cleaning list for WhatsApp", "Kopieer de schoonmaaklijst voor WhatsApp", "Copiar la lista de limpieza para WhatsApp", "Copia e lista di limpiesa pa WhatsApp"],
+  ["📋 Copy WhatsApp brief", "📋 Kopieer voor WhatsApp", "📋 Copiar para WhatsApp", "📋 Copia pa WhatsApp"],
+  ["⚡ Turnover · 11a–3p", "⚡ Wissel · 11–15u", "⚡ Cambio · 11a–3p", "⚡ Cambio · 11a–3p"],
+  ["{a} out → {b} in", "{a} weg → {b} komt", "sale {a} → entra {b}", "{a} ta sali → {b} ta drenta"],
+  ["↙ Move-out · 11a", "↙ Vertrek · 11u", "↙ Salida · 11a", "↙ Sali · 11a"],
+  ["{g} checks out", "{g} vertrekt", "{g} sale", "{g} ta sali"],
+  ["↗ Move-in · 3p", "↗ Aankomst · 15u", "↗ Llegada · 3p", "↗ Drenta · 3p"],
+  ["Prep for {g}", "Klaarmaken voor {g}", "Preparar para {g}", "Prepara pa {g}"],
+  ["Mark done", "Markeer als klaar", "Marcar como hecho", "Marca como kla"],
+  ["No cleaning jobs match this date range and filter.", "Geen schoonmaakklussen in deze periode.", "No hay limpiezas en estas fechas.", "No tin limpiesa den e fechanan aki."],
+  ["Aruba Stays · Cleaning Schedule", "Aruba Stays · Schoonmaakplanning", "Aruba Stays · Plan de limpieza", "Aruba Stays · Plan di limpiesa"],
+  ["(11:00 AM out / 3:00 PM in)", "(11:00 vertrek / 15:00 aankomst)", "(11:00 AM salida / 3:00 PM llegada)", "(11:00 AM sali / 3:00 PM drenta)"],
+  ["1 unit", "1 unit", "1 unidad", "1 unidad"],
+  ["{n} units", "{n} units", "{n} unidades", "{n} unidad"],
+  ["TURNOVER", "WISSEL", "CAMBIO", "CAMBIO"],
+  ["WhatsApp cleaning brief copied to clipboard", "Schoonmaaklijst gekopieerd. Plak hem in WhatsApp.", "Lista copiada. Pégala en WhatsApp.", "Lista copiá. Plak'e den WhatsApp."],
+  ["Couldn't copy: the browser blocked the clipboard", "Kopiëren lukte niet: de browser blokkeert het klembord", "No se pudo copiar: el navegador bloqueó el portapapeles", "No por a copia: e browser a bloquea e clipboard"],
+  ["Cleaner renamed", "Naam gewijzigd", "Nombre cambiado", "Nomber cambiá"],
+
+  // gaps
+  ["All upcoming", "Alle komende", "Todos los próximos", "Tur cu ta bini"],
+  ["Show past gaps", "Toon eerdere gaten", "Mostrar huecos pasados", "Mustra buraconan pasá"],
+  ["Upcoming Gaps", "Komende gaten", "Próximos huecos", "Buraco cu ta bini"],
+  ["{n} starting within 14 days", "{n} binnen 14 dagen", "{n} empiezan en 14 días", "{n} ta cuminsa den 14 dia"],
+  ["Recoverable Revenue", "Te winnen omzet", "Ingresos recuperables", "Entrada pa gana"],
+  ["Across {n} empty nights", "Over {n} lege nachten", "En {n} noches vacías", "Den {n} anochi bashí"],
+  ["Avg Suggested Rate", "Gem. adviesprijs", "Tarifa sugerida media", "Preis sugerí promedio"],
+  ["Discounted for fast island fill", "Met korting om snel te vullen", "Con descuento para llenar rápido", "Cu rebaha pa yena lihé"],
+  ["Discount Tiers", "Kortingen", "Descuentos", "Rebaha"],
+  ["Configured in core.py", "Instelbaar in core.py", "Se configura en core.py", "Ta configurá den core.py"],
+  ["Click <b>Book gap</b> to prefill discounted dates &amp; assign cleaners.", "Klik op <b>Gat boeken</b> om de data met korting in te vullen en schoonmakers toe te wijzen.", "Haz clic en <b>Reservar hueco</b> para llenar las fechas con descuento y asignar limpieza.", "Klik riba <b>Reserva buraco</b> pa yena e fechanan cu rebaha y asigna limpiadó."],
+  ["Dates", "Data", "Fechas", "Fecha"],
+  ["Nights", "Nachten", "Noches", "Anochi"],
+  ["Base", "Basis", "Base", "Basico"],
+  ["Suggested", "Advies", "Sugerido", "Sugerí"],
+  ["Gap Value", "Waarde", "Valor", "Balor"],
+  ["Past", "Voorbij", "Pasado", "Pasá"],
+  ["Open now", "Nu open", "Abierto ahora", "Habri awor"],
+  ["In {n}d", "Over {n}d", "En {n}d", "Den {n}d"],
+  ["Book gap", "Gat boeken", "Reservar hueco", "Reserva buraco"],
+  ["No gaps match this filter.", "Geen gaten gevonden.", "Ningún hueco coincide.", "No tin buraco cu ta cuadra."],
+
+  // revenue
+  ["12-month revenue & occupancy", "Omzet en bezetting over 12 maanden", "Ingresos y ocupación de 12 meses", "Entrada y ocupacion di 12 luna"],
+  ["Click any month bar to inspect that month", "Klik op een maand om die te bekijken", "Haz clic en un mes para verlo", "Klik riba un luna pa mir'é"],
+  ["By building", "Per gebouw", "Por edificio", "Pa edificio"],
+  ["By unit", "Per unit", "Por unidad", "Pa unidad"],
+  ["Filter units…", "Zoek unit…", "Buscar unidad…", "Busca unidad…"],
+  ["Month Revenue", "Omzet deze maand", "Ingresos del mes", "Entrada di luna"],
+  ["1 est. feed booking", "1 geschatte feedboeking", "1 reserva estimada", "1 reservacion calculá"],
+  ["{n} est. feed bookings", "{n} geschatte feedboekingen", "{n} reservas estimadas", "{n} reservacion calculá"],
+  ["All payouts confirmed", "Alle bedragen bevestigd", "Todos los pagos confirmados", "Tur pago confirmá"],
+  ["Occupancy", "Bezetting", "Ocupación", "Ocupacion"],
+  ["{n} of {total} available nights", "{n} van {total} beschikbare nachten", "{n} de {total} noches disponibles", "{n} di {total} anochi disponibel"],
+  ["Avg Nightly Rate (ADR)", "Gem. prijs per nacht (ADR)", "Tarifa media por noche (ADR)", "Preis promedio pa anochi (ADR)"],
+  ["Booked revenue ÷ booked nights", "Omzet ÷ geboekte nachten", "Ingresos ÷ noches reservadas", "Entrada ÷ anochi reservá"],
+  ["RevPAR", "RevPAR", "RevPAR", "RevPAR"],
+  ["Revenue per available room-night", "Omzet per beschikbare kamernacht", "Ingresos por noche disponible", "Entrada pa anochi disponibel"],
+  ["Revenue / Unit", "Omzet per unit", "Ingresos por unidad", "Entrada pa unidad"],
+  ["{n} active Aruba units", "{n} actieve units op Aruba", "{n} unidades activas en Aruba", "{n} unidad activo na Aruba"],
+  ["<b>Estimated feed prices:</b> 1 booking in {month} came from a calendar feed using base rate × nights. Click any booking on the calendar to enter the real payout.",
+    "<b>Geschatte prijzen:</b> 1 boeking in {month} komt uit een kalenderfeed en is geschat als basisprijs × nachten. Klik op de boeking in de kalender om het echte bedrag in te vullen.",
+    "<b>Precios estimados:</b> 1 reserva de {month} vino de un feed y se calculó como tarifa base × noches. Haz clic en la reserva en el calendario para poner el pago real.",
+    "<b>Preis calculá:</b> 1 reservacion den {month} a bini di un feed y a wordo calculá como preis basico × anochi. Klik riba e reservacion den kalender pa pone e pago real."],
+  ["<b>Estimated feed prices:</b> {n} bookings in {month} came from a calendar feed using base rate × nights. Click any booking on the calendar to enter the real payout.",
+    "<b>Geschatte prijzen:</b> {n} boekingen in {month} komen uit een kalenderfeed en zijn geschat als basisprijs × nachten. Klik op een boeking in de kalender om het echte bedrag in te vullen.",
+    "<b>Precios estimados:</b> {n} reservas de {month} vinieron de un feed y se calcularon como tarifa base × noches. Haz clic en una reserva en el calendario para poner el pago real.",
+    "<b>Preis calculá:</b> {n} reservacion den {month} a bini di un feed y a wordo calculá como preis basico × anochi. Klik riba un reservacion den kalender pa pone e pago real."],
+  ["Monthly revenue", "Omzet per maand", "Ingresos por mes", "Entrada pa luna"],
+  ["{m}: {rev} · {pct} occupied · ADR {adr}", "{m}: {rev} · {pct} bezet · ADR {adr}", "{m}: {rev} · {pct} ocupado · ADR {adr}", "{m}: {rev} · {pct} ocupá · ADR {adr}"],
+  ["ADR", "ADR", "ADR", "ADR"],
+  ["Portfolio Total", "Totaal", "Total", "Total"],
+  ["No matching units.", "Geen units gevonden.", "Ninguna unidad coincide.", "No tin unidad cu ta cuadra."],
+
+  // feeds
+  ["Add a calendar feed", "Kalenderfeed toevoegen", "Agregar un feed de calendario", "Agrega un feed di kalender"],
+  ["Feed link (.ics)", "Feedlink (.ics)", "Enlace del feed (.ics)", "Link di feed (.ics)"],
+  ["Add & sync", "Toevoegen en synchroniseren", "Agregar y sincronizar", "Agrega y sincronisá"],
+  ["Filter feeds…", "Zoek feed…", "Buscar feed…", "Busca feed…"],
+  ["{a} new, {m} changed, {c} cancelled", "{a} nieuw, {m} gewijzigd, {c} geannuleerd", "{a} nuevas, {m} cambiadas, {c} canceladas", "{a} nobo, {m} cambiá, {c} kanselá"],
+  [" · 1 problem", " · 1 probleem", " · 1 problema", " · 1 problema"],
+  [" · {n} problems", " · {n} problemen", " · {n} problemas", " · {n} problema"],
+  ["<b>{n} of {total}</b> Aruba units connected · ", "<b>{n} van {total}</b> units gekoppeld · ", "<b>{n} de {total}</b> unidades conectadas · ", "<b>{n} di {total}</b> unidad conectá · "],
+  ["Auto-syncs every {n} minutes", "Synchroniseert elke {n} minuten", "Se sincroniza cada {n} minutos", "Ta sincronisá cada {n} minuut"],
+  ["Auto-sync off — use ⟳ Sync", "Automatisch synchroniseren staat uit. Gebruik ⟳ Synchroniseren.", "Sincronización automática apagada. Usa ⟳ Sincronizar.", "Sincronisacion automatico ta paga. Usa ⟳ Sincronisá."],
+  ["Feed Link", "Feedlink", "Enlace", "Link"],
+  ["Bookings", "Boekingen", "Reservas", "Reservacion"],
+  ["Status", "Status", "Estado", "Estado"],
+  ["Never synced", "Nooit gesynchroniseerd", "Nunca sincronizado", "Nunca sincronisá"],
+  ["Needs attention", "Let op", "Requiere atención", "Mester atencion"],
+  ["Synced · {when}", "Gesynchroniseerd · {when}", "Sincronizado · {when}", "Sincronisá · {when}"],
+  ["Remove", "Verwijderen", "Quitar", "Kita"],
+  ["No feeds yet. Add one above or start demo mode.", "Nog geen feeds. Voeg er een toe of start de demo.", "Aún no hay feeds. Agrega uno arriba o inicia la demo.", "Ainda no tin feed. Agrega un ariba of cuminsa e demo."],
+  ["Feed added: ", "Feed toegevoegd: ", "Feed agregado: ", "Feed agregá: "],
+  ["Stop syncing this feed? Bookings already imported stay on the calendar.", "Stoppen met deze feed? Boekingen die al binnen zijn blijven staan.", "¿Dejar de sincronizar este feed? Las reservas ya importadas se quedan.", "Stop di sincronisá e feed aki? E reservacionnan cu a drenta caba ta keda."],
+  ["Feed removed", "Feed verwijderd", "Feed quitado", "Feed kitá"],
+  ["Synced 1 feed: {msg}", "1 feed gesynchroniseerd: {msg}", "1 feed sincronizado: {msg}", "1 feed sincronisá: {msg}"],
+  ["Synced {n} feeds: {msg}", "{n} feeds gesynchroniseerd: {msg}", "{n} feeds sincronizados: {msg}", "{n} feed sincronisá: {msg}"],
+  ["No feeds yet. Add them in the Feeds tab.", "Nog geen feeds. Voeg ze toe bij Feeds.", "Aún no hay feeds. Agrégalos en Feeds.", "Ainda no tin feed. Agrega nan na Feeds."],
+
+  // demo
+  ["Demo mode is active", "Demo staat aan", "La demo está activa", "Demo ta activo"],
+  ["Every Aruba listing is synced with a simulated Airbnb iCal feed. Trigger live bookings, cancellations, and stay extensions below, then click <b>⟳ Sync</b>.",
+    "Elke kamer is gekoppeld aan een nagebootste Airbnb-feed. Maak hieronder nieuwe boekingen, annuleringen en verlengingen aan en klik dan op <b>⟳ Synchroniseren</b>.",
+    "Cada anuncio está conectado a un feed de Airbnb simulado. Genera reservas, cancelaciones y extensiones abajo y luego haz clic en <b>⟳ Sincronizar</b>.",
+    "Tur anuncio ta conectá na un feed di Airbnb simulá. Haci reservacion, kanselacion y estadia mas largo aki bou, despues klik riba <b>⟳ Sincronisá</b>."],
+  ["Simulate Airbnb activity", "Airbnb-activiteit nabootsen", "Simular actividad de Airbnb", "Simula actividad di Airbnb"],
+  ["Turn off demo", "Demo uitzetten", "Apagar la demo", "Paga e demo"],
+  ["Demo mode", "Demo", "Modo demo", "Demo"],
+  ["Connect all {n} Aruba listings to a simulated Airbnb feed so you can preview syncing, turnovers, and gap pricing before pasting real links.",
+    "Koppel alle {n} kamers aan een nagebootste Airbnb-feed om synchroniseren, wissels en gatprijzen te testen voordat je echte links plakt.",
+    "Conecta los {n} anuncios a un feed de Airbnb simulado para probar la sincronización, los cambios y los precios de huecos antes de pegar enlaces reales.",
+    "Conecta tur {n} anuncio na un feed di Airbnb simulá pa purba sincronisacion, cambio y preis di buraco promé cu bo pega link real."],
+  ["Start demo", "Demo starten", "Iniciar demo", "Cuminsa demo"],
+  ["Start the demo? This deletes every booking and feed in the app and replaces them with simulated Airbnb bookings.",
+    "Demo starten? Alle boekingen en feeds in de app worden gewist en vervangen door nagebootste Airbnb-boekingen.",
+    "¿Iniciar la demo? Se borran todas las reservas y feeds de la app y se reemplazan por reservas simuladas.",
+    "Cuminsa e demo? Tur reservacion y feed den e app ta wordo borá y cambiá pa reservacion simulá."],
+  ["Connecting rooms…", "Kamers koppelen…", "Conectando habitaciones…", "Conectando kamber…"],
+  ["Demo on: {f} rooms connected, {a} bookings imported with cleaners assigned", "Demo aan: {f} kamers gekoppeld, {a} boekingen binnengehaald met schoonmakers", "Demo activa: {f} habitaciones conectadas, {a} reservas importadas con limpieza asignada", "Demo activo: {f} kamber conectá, {a} reservacion importá cu limpiadó asigná"],
+  ["Happened on Airbnb just now:", "Zojuist gebeurd op Airbnb:", "Acaba de pasar en Airbnb:", "A pasa awor aki na Airbnb:"],
+  ["Click <b>⟳ Sync</b> in the header to pull these changes in.", "Klik bovenaan op <b>⟳ Synchroniseren</b> om dit binnen te halen.", "Haz clic en <b>⟳ Sincronizar</b> arriba para traer estos cambios.", "Klik riba <b>⟳ Sincronisá</b> ariba pa haña e cambionan aki."],
+  ["Turn off the demo? This removes the demo feeds and every booking they imported.", "Demo uitzetten? De demofeeds en al hun boekingen worden verwijderd.", "¿Apagar la demo? Se quitan los feeds de demo y todas sus reservas.", "Paga e demo? E feednan di demo y tur nan reservacion ta wordo kitá."],
+  ["Demo off: {n} demo feeds and their bookings removed", "Demo uit: {n} demofeeds en hun boekingen verwijderd", "Demo apagada: {n} feeds de demo y sus reservas quitados", "Demo paga: {n} feed di demo y nan reservacion kitá"],
+
+  // long help text on the Feeds tab (HTML)
+  ["feedHelp",
+    'In Airbnb: open the listing, go to <b>Availability</b> → <b>Connect calendars</b> → <b>Export calendar</b>, and copy the link. VRBO and Booking.com have the same kind of export link. New bookings get cleaners assigned automatically. Feeds don\'t include the price or guest name, so imported bookings show an <b>estimated</b> price (base rate × nights) until you click the booking and type the real total.',
+    'In Airbnb: open de advertentie, ga naar <b>Beschikbaarheid</b> → <b>Kalenders koppelen</b> → <b>Kalender exporteren</b> en kopieer de link. VRBO en Booking.com hebben net zo\'n exportlink. Nieuwe boekingen krijgen automatisch een schoonmaker. Feeds bevatten geen prijs of naam van de gast, dus geïmporteerde boekingen tonen een <b>geschatte</b> prijs (basisprijs × nachten) tot je op de boeking klikt en het echte bedrag invult.',
+    'En Airbnb: abre el anuncio, ve a <b>Disponibilidad</b> → <b>Conectar calendarios</b> → <b>Exportar calendario</b> y copia el enlace. VRBO y Booking.com tienen el mismo tipo de enlace. Las reservas nuevas reciben limpieza asignada automáticamente. Los feeds no traen el precio ni el nombre del huésped, así que las reservas importadas muestran un precio <b>estimado</b> (tarifa base × noches) hasta que hagas clic en la reserva y escribas el total real.',
+    'Na Airbnb: habri e anuncio, bai na <b>Availability</b> → <b>Connect calendars</b> → <b>Export calendar</b> y copia e link. VRBO y Booking.com tin mesun tipo di link. Reservacion nobo ta haña limpiadó automaticamente. E feednan no tin e preis ni nomber di huesped, pesei reservacionnan importá ta mustra un preis <b>calculá</b> (preis basico × anochi) te ora bo klik riba e reservacion y skirbi e total real.'],
+];
+const I18N = { en: {}, nl: {}, es: {}, pap: {} };
+for (const row of PHRASES) {
+  // Normal rows are [English, nl, es, pap]. Long texts use a short key: [key, English, nl, es, pap].
+  const [key, ...rest] = row;
+  const [nl, es, pap] = rest.slice(-3);
+  I18N.en[key] = rest.length === 4 ? rest[0] : key;
+  I18N.nl[key] = nl; I18N.es[key] = es; I18N.pap[key] = pap;
+}
+
+let LANG = "en";
+try { const saved = localStorage.getItem("lang"); if (LANGS[saved]) LANG = saved; } catch {}
+const LOC = () => LANGS[LANG].locale;
+
+// t("{n} rooms", { n: 5 }) → "5 kamers"
+function t(s, vars) {
+  let out = I18N[LANG][s] ?? s;
+  if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+  return out;
+}
+// tn(3, "1 night", "{n} nights") picks singular or plural
+const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
+
+// Papiamento (Aruba spelling) day and month names, because browsers don't ship them
+const PAP = {
+  wdLong: ["djadomingo", "djaluna", "djamars", "djarazon", "djawebs", "djabierna", "djasabra"],
+  wdShort: ["dom", "lun", "mar", "raz", "web", "bie", "sab"],
+  mLong: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "october", "november", "december"],
+  mShort: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "oct", "nov", "dec"],
+};
+function papDate(d, o) {
+  const parts = [];
+  if (o.weekday) parts.push((o.weekday === "long" ? PAP.wdLong : PAP.wdShort)[d.getUTCDay()] + (o.day ? "," : ""));
+  if (o.day) parts.push(d.getUTCDate());
+  if (o.month) parts.push((o.month === "long" ? PAP.mLong : PAP.mShort)[d.getUTCMonth()]);
+  if (o.year) parts.push(d.getUTCFullYear());
+  return parts.join(" ");
+}
+
+// Fixed text in the page (labels, buttons, placeholders). Collected once, in English,
+// so switching languages can re-translate it without touching room or guest names.
+const STATIC = [];
+function collectStatic() {
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n = walk.currentNode; n; n = walk.nextNode()) {
+    if (n.nodeType === 3) {
+      const key = n.nodeValue.trim();
+      if (key && key in I18N.nl && !n.parentElement.closest("script,[data-i18n],[data-i18n-html]")) STATIC.push({ node: n, en: n.nodeValue });
+    } else {
+      for (const attr of ["placeholder", "title", "aria-label"]) {
+        const v = n.getAttribute(attr);
+        if (v && v in I18N.nl) STATIC.push({ el: n, attr, en: v });
+      }
+    }
+  }
+}
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  for (const s of STATIC) {
+    if (s.node) s.node.nodeValue = s.en.replace(s.en.trim(), t(s.en.trim()));
+    else s.el.setAttribute(s.attr, t(s.en));
+  }
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+}
+
+const CURRENCY = "USD"; // Aruba rentals typically price in USD (or AWG)
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => new Intl.NumberFormat(LOC(), { style: "currency", currency: CURRENCY, maximumFractionDigits: 0 }).format(n);
+const pct = n => (n * 100).toFixed(0) + "%";
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = parse(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const fmtDay = (s, opts = { weekday: "short", month: "short", day: "numeric" }) =>
+  LANG === "pap" ? papDate(parse(s), opts) : parse(s).toLocaleDateString(LOC(), { ...opts, timeZone: "UTC" });
+
+// Aruba local date & time (America/Aruba, AST UTC-4 year-round)
+const arubaToday = () => {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Aruba", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t)?.value;
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  } catch {
+    const t = new Date();
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  }
+};
+const TODAY = arubaToday();
+
+function updateArubaClock() {
+  try {
+    const time = new Intl.DateTimeFormat(LOC(), {
+      timeZone: "America/Aruba", hour: "numeric", minute: "2-digit"
+    }).format(new Date());
+    $("#arubaClock").textContent = `${fmtDay(arubaToday(), { weekday: "short" })} ${time} AST`;
+  } catch {
+    $("#arubaClock").textContent = "AST (UTC−4)";
+  }
+}
+updateArubaClock();
+setInterval(updateArubaClock, 30000);
+
+// Aruba tourism seasonality context
+function arubaSeason(monthStr) {
+  const mo = Number(monthStr.split("-")[1]);
+  if (mo === 12 || mo <= 4) {
+    return {
+      cls: "season-high",
+      icon: "☀",
+      label: t("High Season"),
+      detail: t("Dec–Apr peak demand near Eagle Beach — hold firm on base rates; fill only tight 1–2n gaps.")
+    };
+  }
+  if (mo >= 5 && mo <= 8) {
+    return {
+      cls: "season-trade",
+      icon: "🌊",
+      label: t("Trade Wind Summer"),
+      detail: t("May–Aug steady island traffic — competitive 2–3n gap pricing keeps occupancy high.")
+    };
+  }
+  return {
+    cls: "season-shoulder",
+    icon: "🌴",
+    label: t("Shoulder Season"),
+    detail: t("Sep–Nov quieter window — proactive gap discounts & direct bookings maximize RevPAR.")
+  };
+}
+
+// Aruba property feature extraction from title/name/type
+function unitFeatures(u) {
+  const txt = `${u.name || ""} ${u.title || ""}`.toLowerCase();
+  const feats = [];
+  if (/plunge/.test(txt)) feats.push({ key: "plunge", label: t("Plunge Pool"), cls: "pool" });
+  else if (/\bpool\b/.test(txt)) feats.push({ key: "pool", label: t("Pool"), cls: "pool" });
+  if (/bbq|grill/.test(txt)) feats.push({ key: "bbq", label: t("BBQ"), cls: "" });
+  if (/superfood/.test(txt)) feats.push({ key: "superfood", label: t("Superfood"), cls: "" });
+  if (/hammock/.test(txt)) feats.push({ key: "hammock", label: t("Hammock"), cls: "" });
+  return feats;
+}
+function unitTypeShort(u) {
+  const t = (u.type || "").toLowerCase();
+  if (t.includes("villa")) return "Villa";
+  if (t.includes("1 bedroom")) return "1BR";
+  if (t.includes("apartment")) return "Apt";
+  if (t.includes("studio")) return "Studio";
+  const txt = `${u.name || ""} ${u.title || ""}`.toLowerCase();
+  if (/villa/.test(txt)) return "Villa";
+  if (/1br|1 bed|one[- ]bed/.test(txt)) return "1BR";
+  if (/apt|apartment/.test(txt)) return "Apt";
+  return "Studio";
+}
+// unitTypeShort gives a fixed code for filtering; typeLabel is the translated name to show
+const typeLabel = u => t(unitTypeShort(u));
+const bName = n => n === "Unassigned" ? t("Unassigned") : n;
+function relTime(isoStr) {
+  if (!isoStr) return t("Never");
+  const d = new Date(isoStr.includes("T") ? isoStr + (isoStr.endsWith("Z") ? "" : "Z") : isoStr);
+  if (isNaN(d)) return isoStr;
+  const mins = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+  if (mins < 2) return t("Just now");
+  if (mins < 60) return t("{n}m ago", { n: mins });
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return t("{n}h ago", { n: hrs });
+  return t("{n}d ago", { n: Math.round(hrs / 24) });
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { method: opts.method || "GET", headers: { "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 4000);
+}
+
+const S = {
+  month: TODAY.slice(0, 7),
+  tab: "calendar",
+  setup: null,
+  pulse: null,
+  gaps: [],
+  bookings: {},
+  lastBookingsList: [],
+  calFilter: "all",
+  calSearch: "",
+  calBuilding: "all",
+  gapFilter: "all",
+  cleanWho: "all",
+  revData: null,
+  feedsData: null,
+};
+
+const cleanerColor = id => `var(--c${Math.max(0, S.setup.cleaners.findIndex(c => c.id === id)) % 4})`;
+const cleanerName = id => S.setup.cleaners.find(c => c.id === id)?.name ?? t("Unassigned");
+const initial = id => id == null ? "?" : cleanerName(id).trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const dot = id => `<span class="dot" style="background:${id == null ? "var(--muted)" : cleanerColor(id)}" title="${esc(cleanerName(id))}">${esc(initial(id))}</span>`;
+const unitById = id => S.setup.units.find(u => u.id === id) || {};
+
+function monthBounds(m) {
+  const first = m + "-01";
+  const [y, mo] = m.split("-").map(Number);
+  const days = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  return { first, days, end: addDays(first, days) };
+}
+function shiftMonth(m, n) {
+  const [y, mo] = m.split("-").map(Number);
+  return iso(new Date(Date.UTC(y, mo - 1 + n, 1))).slice(0, 7);
+}
+function switchTab(tab) {
+  S.tab = tab;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x.dataset.tab === tab));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== tab);
+  $(".month").style.visibility = (tab === "calendar" || tab === "revenue") ? "" : "hidden";
+  $("#seasonPill").style.display = (tab === "calendar" || tab === "revenue" || tab === "gaps") ? "" : "none";
+  refresh(false);
+}
+
+// ---------- Today in Aruba Pulse ----------
+async function renderPulse() {
+  const p = await api(`/api/pulse?day=${TODAY}`);
+  S.pulse = p;
+  const totalUnits = S.setup.units.length || 1;
+  const occToday = p.in_house / totalUnits;
+  const cleanPct = p.jobs_total ? p.jobs_done / p.jobs_total : 1;
+  const upcomingGaps = S.gaps.filter(g => g.upcoming);
+  const gapPotential = upcomingGaps.reduce((s, g) => s + g.nights * g.suggested_rate, 0);
+  const crewSummary = S.setup.cleaners.map(c =>
+    `<span style="display:inline-flex;align-items:center;gap:3px">${dot(c.id)} <b>${p.cleaner_loads[String(c.id)] || 0}</b></span>`
+  ).join("");
+
+  $("#pulseStrip").innerHTML = `
+    <div class="pulse-item clickable" data-jump="calendar" title="${t("View today on calendar")}">
+      <div class="pulse-label"><span>${t("In-House Tonight")}</span><span>${pct(occToday)}</span></div>
+      <div class="pulse-val">${p.in_house} <span class="muted" style="font-size:13px;font-weight:500">${t("/ {n} units", { n: totalUnits })}</span></div>
+      <div class="mini-bar"><i style="width:${Math.round(occToday * 100)}%"></i></div>
+    </div>
+
+    <div class="pulse-item clickable" data-jump="cleaning-today" title="${t("View today's arrivals and departures")}">
+      <div class="pulse-label"><span>${t("Today's Flow")}</span><span>11a · 3p AST</span></div>
+      <div class="pulse-val" style="gap:10px">
+        <span style="color:var(--accent-hover)">↗ ${p.check_ins} <small style="font-size:11.5px;font-weight:500;color:var(--muted)">${t("in")}</small></span>
+        <span>↙ ${p.check_outs} <small style="font-size:11.5px;font-weight:500;color:var(--muted)">${t("out")}</small></span>
+      </div>
+      <div class="pulse-sub">${t("{date} in Aruba", { date: fmtDay(TODAY, { weekday: "short", month: "short", day: "numeric" }) })}</div>
+    </div>
+
+    <div class="pulse-item clickable${p.turnovers > 0 ? " alert" : ""}" data-jump="cleaning-today" title="${t("Same-day check-out & check-in turnovers")}">
+      <div class="pulse-label"><span>${t("Turnovers")}</span>${p.turnovers > 0 ? `<span style="color:var(--coral)">11a–3p</span>` : ""}</div>
+      <div class="pulse-val" style="${p.turnovers > 0 ? "color:var(--coral-text)" : ""}">${p.turnovers > 0 ? "⚡ " : ""}${p.turnovers} <span class="muted" style="font-size:13px;font-weight:500">${t("same-day")}</span></div>
+      <div class="pulse-sub">${p.turnovers > 0 ? t("Tightest island turnaround") : t("No same-day turnovers today")}</div>
+    </div>
+
+    <div class="pulse-item clickable" data-jump="cleaning-today" title="${t("Open today's cleaning schedule")}">
+      <div class="pulse-label"><span>${t("Cleaning Today")}</span><span>${p.jobs_total ? t("{done}/{total} done", { done: p.jobs_done, total: p.jobs_total }) : t("All clear")}</span></div>
+      <div class="pulse-val" style="font-size:15px;gap:8px">${crewSummary || `<span class="muted">${t("No crew")}</span>`}</div>
+      <div class="mini-bar"><i style="width:${Math.round(cleanPct * 100)}%;background:${p.jobs_done === p.jobs_total ? "var(--ok)" : "var(--accent)"}"></i></div>
+    </div>
+
+    <div class="pulse-item clickable${upcomingGaps.length > 0 ? " amber" : ""}" data-jump="gaps" title="${t("Review 1–3 night gap pricing opportunities")}">
+      <div class="pulse-label"><span>${t("Fillable Gaps")}</span><span>${t("{n} open", { n: upcomingGaps.length })}</span></div>
+      <div class="pulse-val" style="color:var(--gap-text)">+${money(gapPotential)}</div>
+      <div class="pulse-sub">${t("{n} empty nights (1–3n)", { n: upcomingGaps.reduce((s, g) => s + g.nights, 0) })}</div>
+    </div>
+
+    <div class="pulse-item clickable${p.feed_problems > 0 ? " alert" : ""}" data-jump="feeds" title="${t("Manage Airbnb & iCal calendar feeds")}">
+      <div class="pulse-label"><span>${t("Calendar Feeds")}</span><span>${p.feed_problems > 0 ? tn(p.feed_problems, "1 issue", "{n} issues") : t("Live")}</span></div>
+      <div class="pulse-val">${p.feeds_connected} <span class="muted" style="font-size:13px;font-weight:500">/ ${totalUnits}</span></div>
+      <div class="pulse-sub">${esc(t("Synced {when}", { when: relTime(p.last_sync) }))}</div>
+    </div>`;
+}
+
+$("#pulseStrip").addEventListener("click", e => {
+  const item = e.target.closest("[data-jump]");
+  if (!item) return;
+  const target = item.dataset.jump;
+  if (target === "cleaning-today") {
+    $("#cFrom").value = TODAY;
+    $("#cTo").value = TODAY;
+    highlightCleanPreset("0");
+    switchTab("cleaning");
+  } else if (target === "calendar") {
+    S.month = TODAY.slice(0, 7);
+    switchTab("calendar");
+  } else {
+    switchTab(target);
+  }
+});
+
+// ---------- Calendar ----------
+async function renderCalendar() {
+  const { first, days, end } = monthBounds(S.month);
+  const { bookings } = await api(`/api/bookings?from=${first}&to=${end}`);
+  S.lastBookingsList = bookings;
+  S.bookings = Object.fromEntries(bookings.map(b => [b.id, b]));
+  drawCalendar();
+}
+
+function drawCalendar() {
+  const { first, days, end } = monthBounds(S.month);
+  const bookings = S.lastBookingsList;
+  const dayIsos = Array.from({ length: days }, (_, i) => addDays(first, i));
+
+  // Build quick lookup sets for smart filters
+  const unitsWithGaps = new Set(S.gaps.filter(g => g.start < end && g.end > first).map(g => g.unit_id));
+  const unitsActiveToday = new Set(bookings.filter(b => b.check_in === TODAY || b.check_out === TODAY).map(b => b.unit_id));
+  const guestTextByUnit = {};
+  for (const b of bookings) (guestTextByUnit[b.unit_id] = (guestTextByUnit[b.unit_id] || "") + " " + b.guest.toLowerCase());
+
+  // Compute filter chip counts
+  const allUnits = S.setup.units;
+  const counts = {
+    all: allUnits.length,
+    Studio: allUnits.filter(u => unitTypeShort(u) === "Studio").length,
+    "1BR": allUnits.filter(u => unitTypeShort(u) === "1BR").length,
+    Apt: allUnits.filter(u => unitTypeShort(u) === "Apt").length,
+    Villa: allUnits.filter(u => unitTypeShort(u) === "Villa").length,
+    plunge: allUnits.filter(u => /plunge/.test(`${u.name} ${u.title || ""}`.toLowerCase())).length,
+    superfood: allUnits.filter(u => /superfood/.test(`${u.name} ${u.title || ""}`.toLowerCase())).length,
+    gaps: unitsWithGaps.size,
+    today: unitsActiveToday.size,
+  };
+
+  const chipDefs = [
+    ["all", t("All")],
+    ["Studio", t("Studios")],
+    ["1BR", t("1 Bedroom")],
+    ["Apt", t("Apartments")],
+    ["Villa", t("Villa")],
+    ["plunge", t("Plunge Pool")],
+    ["superfood", t("Superfood")],
+    ["gaps", t("Has Gaps")],
+    ["today", t("Active Today")],
+  ].filter(([k]) => k === "all" || counts[k] > 0);
+
+  $("#calChips").innerHTML = chipDefs.map(([k, label]) =>
+    `<button class="chip${S.calFilter === k ? " active" : ""}" data-cf="${k}">${label} <span class="cnt">${counts[k]}</span></button>`
+  ).join("");
+
+  // Building selector (only if multiple buildings exist)
+  const bSel = $("#calBuilding");
+  if (S.setup.buildings.length > 1) {
+    bSel.hidden = false;
+    bSel.innerHTML = `<option value="all">${t("All buildings ({n})", { n: S.setup.buildings.length })}</option>` +
+      S.setup.buildings.map(b => `<option value="${esc(b.name)}"${S.calBuilding === b.name ? " selected" : ""}>${esc(bName(b.name))}</option>`).join("");
+  } else {
+    bSel.hidden = true;
+    S.calBuilding = "all";
+  }
+
+  // Filter units
+  const q = S.calSearch.trim().toLowerCase();
+  const units = allUnits.filter(u => {
+    if (S.calBuilding !== "all" && u.building !== S.calBuilding) return false;
+    if (S.calFilter === "Studio" || S.calFilter === "1BR" || S.calFilter === "Apt" || S.calFilter === "Villa") {
+      if (unitTypeShort(u) !== S.calFilter) return false;
+    } else if (S.calFilter === "plunge") {
+      if (!/plunge/.test(`${u.name} ${u.title || ""}`.toLowerCase())) return false;
+    } else if (S.calFilter === "superfood") {
+      if (!/superfood/.test(`${u.name} ${u.title || ""}`.toLowerCase())) return false;
+    } else if (S.calFilter === "gaps") {
+      if (!unitsWithGaps.has(u.id)) return false;
+    } else if (S.calFilter === "today") {
+      if (!unitsActiveToday.has(u.id)) return false;
+    }
+    if (q) {
+      const hay = `${u.name} ${u.title || ""} ${u.building} ${unitTypeShort(u)} ${guestTextByUnit[u.id] || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  $("#legend").innerHTML =
+    `<span><span class="sw" style="background:var(--booked);border-color:var(--booked-line)"></span>${t("Airbnb / Feed")}</span>
+     <span><span class="sw" style="background:var(--direct);border-color:var(--direct-line)"></span>${t("Direct")}</span>
+     <span><span class="sw" style="background:var(--gap);border-color:var(--gap-line);border-style:dashed"></span>${t("{min}–{max}n gap (click to book)", S.setup.gap)}</span>
+     <span><span class="tag warn" style="margin:0;padding:0 5px;font-size:10px">~</span>${t("Est. price")}</span>
+     <span>${t("Move-in (left) / Move-out (right):")} ${S.setup.cleaners.map(c => `<span style="display:inline-flex;align-items:center;gap:3px;margin-left:4px">${dot(c.id)} ${esc(c.name)}</span>`).join("")}</span>
+     <span class="subtle" style="margin-left:auto">${t("Click room to edit · click empty night to book")}</span>`;
+
+  const monthName = fmtDay(first, { month: "long", year: "numeric" });
+  const unitSet = new Set(units.map(u => u.id));
+  const visBookings = bookings.filter(b => unitSet.has(b.unit_id));
+
+  // Per-day occupancy & turnover calculation for visible units
+  const dayOcc = Array(days).fill(0);
+  const dayIn = Array(days).fill(0);
+  const dayOut = Array(days).fill(0);
+  const dayTurns = Array(days).fill(0);
+  const dayEventsByUnit = {};
+
+  let bookedNights = 0;
+  let monthRevEst = 0;
+  for (const b of visBookings) {
+    const sIdx = Math.max(0, diff(first, b.check_in));
+    const eIdx = Math.min(days, diff(first, b.check_out));
+    const stayNights = Math.max(1, diff(b.check_in, b.check_out));
+    const nightsInMonth = Math.max(0, eIdx - sIdx);
+    bookedNights += nightsInMonth;
+    monthRevEst += (b.total / stayNights) * nightsInMonth;
+    for (let i = sIdx; i < eIdx; i++) dayOcc[i]++;
+    const ciIdx = diff(first, b.check_in);
+    const coIdx = diff(first, b.check_out);
+    if (ciIdx >= 0 && ciIdx < days) {
+      dayIn[ciIdx]++;
+      const k = `${ciIdx}:${b.unit_id}`;
+      (dayEventsByUnit[k] ??= new Set()).add("in");
+    }
+    if (coIdx >= 0 && coIdx < days) {
+      dayOut[coIdx]++;
+      const k = `${coIdx}:${b.unit_id}`;
+      (dayEventsByUnit[k] ??= new Set()).add("out");
+    }
+  }
+  for (const [k, set] of Object.entries(dayEventsByUnit)) {
+    if (set.has("in") && set.has("out")) dayTurns[Number(k.split(":")[0])]++;
+  }
+
+  const occ = units.length ? bookedNights / (units.length * days) : 0;
+  const season = arubaSeason(S.month);
+  const countLabel = units.length === allUnits.length ? t("{n} rooms", { n: allUnits.length }) : t("{n} of {total} rooms", { n: units.length, total: allUnits.length });
+
+  const unitW = window.innerWidth <= 720 ? 165 : 220;
+  const wrapW = $(".cal-wrap")?.clientWidth || 0;
+  const dayW = Math.max(36, Math.floor((wrapW - unitW - 2) / days));
+
+  let html = `<colgroup><col style="width:${unitW}px">${`<col style="width:${dayW}px">`.repeat(days)}</colgroup><thead>
+    <tr>
+      <th class="unit corner" rowspan="2">${t("Aruba Units")}</th>
+      <th class="mhead" colspan="${days}">
+        ${esc(monthName)}
+        <span class="mmeta">${countLabel} · ${t("<b>{pct}</b> booked", { pct: pct(occ) })} · ${money(monthRevEst)} · ${esc(season.label)}</span>
+      </th>
+    </tr>
+    <tr>${dayIsos.map((d, i) => {
+      const wd = parse(d).getUTCDay();
+      const cls = ["day", d === TODAY ? "today" : (wd === 0 || wd === 6 ? "we" : ""), wd === 1 && i > 0 ? "wk" : ""].join(" ");
+      return `<th class="${cls}" title="${esc(fmtDay(d, { weekday: "long", month: "long", day: "numeric" }))}"><span class="wd">${fmtDay(d, { weekday: "short" })}</span><span class="dn">${+d.slice(8)}</span></th>`;
+    }).join("")}</tr>
+    <tr class="pulse-row">
+      <th class="unit corner-sub" title="${t("Booked units per night (click a day to view its cleaning schedule)")}">${t("Daily load · ⚡ turns")}</th>
+      ${dayIsos.map((d, i) => {
+        const wd = parse(d).getUTCDay();
+        const ratio = units.length ? dayOcc[i] / units.length : 0;
+        const wk = wd === 1 && i > 0 ? " wk" : "";
+        const tip = t("{date}: {occ}/{units} occupied ({pct}) · {ins} check-ins, {outs} check-outs, {turns} turnovers. Click to view cleaning.",
+          { date: fmtDay(d), occ: dayOcc[i], units: units.length, pct: pct(ratio), ins: dayIn[i], outs: dayOut[i], turns: dayTurns[i] });
+        return `<th class="${wk}" data-clean-day="${d}" title="${esc(tip)}">
+          <span>${dayOcc[i]}</span>${dayTurns[i] ? `<span class="turn-dot"></span>` : ""}
+          <span class="day-occ-bar"><i style="width:${Math.round(ratio * 100)}%"></i></span>
+        </th>`;
+      }).join("")}
+    </tr></thead><tbody>`;
+
+  const byUnit = {};
+  for (const b of visBookings) (byUnit[b.unit_id] ??= []).push({ type: "bk", item: b, s: b.check_in, e: b.check_out });
+  for (const g of S.gaps) if (g.start < end && g.end > first && unitSet.has(g.unit_id)) (byUnit[g.unit_id] ??= []).push({ type: "gp", item: g, s: g.start, e: g.end });
+
+  const showBuildingHeaders = S.setup.buildings.length > 1;
+  let lastBuilding = null;
+
+  for (const u of units) {
+    if (showBuildingHeaders && u.building !== lastBuilding) {
+      lastBuilding = u.building;
+      html += `<tr class="bld"><td colspan="${days + 1}">${esc(bName(u.building))}</td></tr>`;
+    }
+    const cells = Array(days).fill(null);
+    for (const span of byUnit[u.id] || []) {
+      for (let i = Math.max(0, diff(first, span.s)); i < Math.min(days, diff(first, span.e)); i++) cells[i] = span;
+    }
+    const typeTag = typeLabel(u);
+    const feats = unitFeatures(u).slice(0, 1);
+    const ratingHtml = u.rating ? `<span class="u-star">★${u.rating.toFixed(u.rating % 1 === 0 ? 1 : 2)}</span>` : "";
+    const uTip = `${u.name}${u.title ? " — " + u.title : ""}\n${typeTag} · ${t("Base {rate}/night", { rate: money(u.base_rate) })}${u.rating ? " · " + t("★{rating} ({n} reviews)", { rating: u.rating, n: u.reviews }) : ""}\n${t("Click to edit room")}`;
+
+    html += `<tr><td class="unit" data-edit-unit="${u.id}" title="${esc(uTip)}">
+      <div class="u-line1"><span class="u-name">${esc(u.name)}</span><span class="u-rate">${money(u.base_rate)}</span></div>
+      <div class="u-line2">
+        <span>${esc(typeTag)}</span>
+        ${ratingHtml}
+        ${feats.map(f => `<span class="u-tag ${f.cls}">${esc(f.label)}</span>`).join("")}
+      </div>
+    </td>`;
+
+    for (let i = 0; i < days;) {
+      const c = cells[i];
+      if (!c) {
+        const wd = parse(dayIsos[i]).getUTCDay();
+        const isWe = wd === 0 || wd === 6;
+        html += `<td class="empty${dayIsos[i] === TODAY ? " today" : (isWe ? " we" : "")}${i > 0 && wd === 1 ? " wk" : ""}" data-unit="${u.id}" data-day="${dayIsos[i]}"></td>`;
+        i++; continue;
+      }
+      let j = i;
+      while (j < days && cells[j] === c) j++;
+      const span = j - i;
+      if (c.type === "bk") {
+        const b = c.item;
+        const openL = b.check_in < first;
+        const openR = b.check_out > end;
+        const left = openL ? "" : dot(b.move_in?.cleaner_id);
+        const right = openR || span < 2 ? "" : dot(b.move_out?.cleaner_id);
+        const isDirect = (b.source || "").toLowerCase() === "direct";
+        const cleanGuest = b.guest.replace(/^(Airbnb|VRBO|Booking\.com|Calendar) (?=HM|[A-Z0-9]{6,})/, "");
+        const nights = diff(b.check_in, b.check_out);
+        const tip = `${b.guest} (${b.source === "Direct" ? t("Direct") : b.source}) · ${fmtDay(b.check_in)} → ${fmtDay(b.check_out)} (${nights}n)\n${money(b.total)} (${money(b.total / nights)}/n)${b.price_estimated ? t(" · estimated from feed") : ""}\n${t("Move-in: {a} · Move-out: {b}", { a: cleanerName(b.move_in?.cleaner_id), b: cleanerName(b.move_out?.cleaner_id) })}`;
+        html += `<td class="bk" colspan="${span}" data-booking="${b.id}" title="${esc(tip)}">
+          <div class="bar${isDirect ? " direct" : ""}${openL ? " open-l" : ""}${openR ? " open-r" : ""}">
+            ${left}
+            <span class="g">${span > 1 ? esc(cleanGuest) : ""}</span>
+            ${b.price_estimated && span >= 3 ? `<span class="est" title="${t("Estimated price from iCal feed")}">~</span>` : ""}
+            ${right}
+          </div>
+        </td>`;
+      } else {
+        const g = c.item;
+        const label = span >= 2 ? `${money(g.suggested_rate)} · −${pct(g.discount)}` : `−${pct(g.discount)}`;
+        html += `<td class="gp" colspan="${span}" data-gap-unit="${g.unit_id}" data-gap-start="${g.start}" data-gap-end="${g.end}" title="${esc(t("{n}-night gap · suggested {rate}/night (−{pct} off {base}). Click to book.", { n: g.nights, rate: money(g.suggested_rate), pct: pct(g.discount), base: money(g.base_rate) }))}"><div class="bar">${label}</div></td>`;
+      }
+      i = j;
+    }
+    html += `</tr>`;
+  }
+
+  if (!units.length) {
+    html += `<tr><td colspan="${days + 1}" class="muted" style="padding:28px;text-align:center">${t("No rooms match this filter. Try clearing the search or choosing All.")}</td></tr>`;
+  }
+
+  $("#cal").innerHTML = html + `</tbody>`;
+  $("#cal").style.width = `${unitW + days * dayW}px`;
+  $("#cal").style.minWidth = "";
+}
+
+$("#calSearch").addEventListener("input", e => { S.calSearch = e.target.value; drawCalendar(); });
+$("#calChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cf]");
+  if (!b) return;
+  S.calFilter = b.dataset.cf;
+  drawCalendar();
+});
+$("#calBuilding").addEventListener("change", e => { S.calBuilding = e.target.value; drawCalendar(); });
+let _resizeT;
+window.addEventListener("resize", () => {
+  clearTimeout(_resizeT);
+  _resizeT = setTimeout(() => { if (S.tab === "calendar" && S.setup) drawCalendar(); }, 120);
+});
+
+$("#cal").addEventListener("click", e => {
+  const cleanTh = e.target.closest("th[data-clean-day]");
+  if (cleanTh) {
+    const d = cleanTh.dataset.cleanDay;
+    $("#cFrom").value = d;
+    $("#cTo").value = d;
+    highlightCleanPreset(null);
+    switchTab("cleaning");
+    return;
+  }
+  const td = e.target.closest("td");
+  if (!td) return;
+  if (td.dataset.editUnit) return openUnit(+td.dataset.editUnit);
+  if (td.dataset.booking) return openBooking(+td.dataset.booking);
+  if (td.dataset.gapUnit) return openAdd({ unit_id: td.dataset.gapUnit, check_in: td.dataset.gapStart, check_out: td.dataset.gapEnd });
+  if (td.dataset.unit) return openAdd({ unit_id: td.dataset.unit, check_in: td.dataset.day, check_out: addDays(td.dataset.day, 1) });
+});
+
+// ---------- Booking Detail Dialog ----------
+function openBooking(id) {
+  const b = S.bookings[id];
+  if (!b) return;
+  const u = unitById(b.unit_id);
+  const nights = Math.max(1, diff(b.check_in, b.check_out));
+  const adr = b.total / nights;
+  const baseDiff = u.base_rate ? Math.round(((adr - u.base_rate) / u.base_rate) * 100) : 0;
+  const diffTag = u.base_rate && baseDiff !== 0
+    ? `<span class="${baseDiff > 0 ? "delta-pos" : "delta-neg"}">(${baseDiff > 0 ? "+" : ""}${baseDiff}% ${t("vs base")})</span>`
+    : "";
+
+  $("#bkTitle").textContent = b.unit;
+  $("#bkSub").innerHTML = [
+    `<span>${esc(typeLabel(u))}</span>`,
+    u.rating ? `<span class="u-star">★ ${u.rating} (${u.reviews})</span>` : "",
+    `<span class="tag" style="margin:0">${esc(b.source === "Direct" ? t("Direct") : b.source)}</span>`,
+    u.airbnb_id ? `<a href="https://www.airbnb.com/rooms/${esc(u.airbnb_id)}" target="_blank" rel="noopener">${t("Open Airbnb listing ↗")}</a>` : "",
+  ].filter(Boolean).join(" · ");
+
+  const sel = task => task ? `<div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+    <select data-task="${task.id}">${S.setup.cleaners.map(c => `<option value="${c.id}"${c.id === task.cleaner_id ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+    <label style="display:inline-flex;flex-direction:row;align-items:center;gap:5px;font-size:12.5px;color:var(--text);cursor:pointer"><input type="checkbox" data-done="${task.id}"${task.done ? " checked" : ""}> ${t("Done")}</label>
+  </div>` : "—";
+
+  $("#bkInfo").innerHTML = `
+    ${b.building !== "Unassigned" ? `<dt>${t("Building")}</dt><dd>${esc(b.building)}</dd>` : ""}
+    <dt>${t("Stay")}</dt><dd><b>${fmtDay(b.check_in)}</b> (3:00 PM) → <b>${fmtDay(b.check_out)}</b> (11:00 AM)<br><span class="muted">${tn(nights, "1 night", "{n} nights")} · AST</span></dd>
+    <dt>${t("Guest")}</dt><dd><input data-edit="guest" value="${esc(b.guest)}" style="width:100%"></dd>
+    <dt>${t("Total payout")}</dt><dd>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <input data-edit="total" type="number" min="0" step="1" value="${Math.round(b.total)}" style="width:110px">
+        ${b.price_estimated ? `<span class="tag warn" style="margin:0">${t("estimated")}</span>` : `<span class="tag ok" style="margin:0">${t("confirmed")}</span>`}
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${t("{rate}/night", { rate: money(adr) })} ${diffTag}</div>
+      ${b.feed_id ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${t("Synced from {src} iCal. Typing the real payout saves it across future syncs.", { src: esc(b.source) })}</div>` : ""}
+    </dd>
+    <dt>${t("Move-in prep")}</dt><dd>${fmtDay(b.check_in)}${sel(b.move_in)}</dd>
+    <dt>${t("Move-out clean")}</dt><dd>${fmtDay(b.check_out)}${sel(b.move_out)}</dd>`;
+
+  $("#bkErr").textContent = "";
+  $("#bkDelete").dataset.id = id;
+  $("#bkDelete").onclick = async () => {
+    if (!confirm(t("Delete {guest}'s booking in {unit}? Its cleaning jobs are removed too.", { guest: b.guest, unit: b.unit }))) return;
+    await api(`/api/bookings/${id}`, { method: "DELETE" });
+    $("#bkDlg").close();
+    toast(t("Booking deleted"));
+    refresh();
+  };
+  if (!$("#bkDlg").open) $("#bkDlg").showModal();
+}
+
+$("#bkInfo").addEventListener("change", async e => {
+  if (e.target.dataset.edit) {
+    const id = +$("#bkDelete").dataset.id;
+    try {
+      await api(`/api/bookings/${id}`, { method: "PATCH", body: { [e.target.dataset.edit]: e.target.value } });
+      $("#bkErr").textContent = "";
+    } catch (err) {
+      $("#bkErr").textContent = err.message;
+      return;
+    }
+    toast(t("Saved"));
+    await refresh(false);
+    return openBooking(id);
+  }
+  if (e.target.dataset.task) await api(`/api/tasks/${e.target.dataset.task}`, { method: "PATCH", body: { cleaner_id: +e.target.value } });
+  if (e.target.dataset.done) await api(`/api/tasks/${e.target.dataset.done}`, { method: "PATCH", body: { done: e.target.checked } });
+  toast(t("Saved"));
+  refresh(false);
+});
+
+// ---------- Edit Room Dialog ----------
+function openUnit(id) {
+  const u = unitById(id);
+  const f = $("#unitForm");
+  f.dataset.id = id;
+  f.name.value = u.name;
+  f.base_rate.value = u.base_rate;
+  f.building.value = u.building === "Unassigned" ? "" : u.building;
+  $("#buildingList").innerHTML = S.setup.buildings.filter(b => b.name !== "Unassigned").map(b => `<option value="${esc(b.name)}">`).join("");
+  $("#unitSub").innerHTML = [
+    `<span>${esc(typeLabel(u))}</span>`,
+    u.rating ? `<span class="u-star">${esc(t("★{rating} ({n} reviews)", { rating: u.rating, n: u.reviews }))}</span>` : "",
+    ...unitFeatures(u).map(ft => `<span class="u-tag ${ft.cls}">${esc(ft.label)}</span>`),
+  ].filter(Boolean).join(" ");
+  $("#unitInfo").innerHTML = u.airbnb_id
+    ? `${t("Airbnb listing:")} <a href="https://www.airbnb.com/rooms/${esc(u.airbnb_id)}" target="_blank" rel="noopener">${esc(u.title || u.airbnb_id)} ↗</a>`
+    : "";
+  $("#unitErr").textContent = "";
+  $("#unitDlg").showModal();
+  f.name.select();
+}
+
+$("#unitForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  try {
+    await api(`/api/units/${f.dataset.id}`, { method: "PATCH", body: Object.fromEntries(new FormData(f)) });
+    $("#unitDlg").close();
+    toast(t("Room saved"));
+    S.setup = await api("/api/setup");
+    refresh();
+  } catch (err) {
+    $("#unitErr").textContent = err.message;
+  }
+});
+
+// ---------- Add Booking Dialog ----------
+const unitOptions = () => S.setup.buildings.map(b =>
+  `<optgroup label="${esc(bName(b.name))}">${S.setup.units.filter(u => u.building_id === b.id).map(u =>
+    `<option value="${u.id}">${esc(u.name)} (${esc(typeLabel(u))} · ${money(u.base_rate)}/n)</option>`
+  ).join("")}</optgroup>`
+).join("");
+
+function openAdd(prefill = {}) {
+  const f = $("#addForm");
+  f.reset();
+  $("#addErr").textContent = "";
+  f.unit_id.innerHTML = unitOptions();
+  f.check_in.value = prefill.check_in || TODAY;
+  f.check_out.value = prefill.check_out || addDays(TODAY, 2);
+  if (prefill.unit_id) f.unit_id.value = prefill.unit_id;
+  updateHint();
+  $("#addDlg").showModal();
+  f.guest.focus();
+}
+
+function updateHint() {
+  const f = $("#addForm");
+  const u = unitById(+f.unit_id.value);
+  const n = f.check_in.value && f.check_out.value ? diff(f.check_in.value, f.check_out.value) : 0;
+  const gap = S.gaps.find(g => g.unit_id === u?.id && g.start === f.check_in.value && g.end === f.check_out.value);
+  const rate = gap ? gap.suggested_rate : u?.base_rate;
+  f.total.placeholder = n > 0 && u ? Math.round(rate * n) : "";
+  $("#addHint").innerHTML = n > 0 && u
+    ? `${tn(n, "1 night", "{n} nights")} · ${gap ? `<span class="tag warn" style="margin:0 4px 0 0">${t("Gap price −{pct}", { pct: pct(gap.discount) })}</span>` : t("Base rate")} ${t("{rate}/night", { rate: money(rate) })} ≈ <b>${money(rate * n)}</b>`
+    : "";
+}
+
+$("#addForm").addEventListener("input", updateHint);
+$("#addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  const body = Object.fromEntries(new FormData(f));
+  if (!body.total) body.total = f.total.placeholder;
+  try {
+    const r = await api("/api/bookings", { method: "POST", body });
+    $("#addDlg").close();
+    toast(t("Saved. ") + r.tasks.map(k => `${k.kind === "move_in" ? t("Move-in") : t("Move-out")} ${fmtDay(k.day, { month: "short", day: "numeric" })}: ${k.cleaner || t("unassigned")}`).join(" · "));
+    refresh();
+  } catch (err) {
+    $("#addErr").textContent = err.message;
+  }
+});
+$("#newBooking").onclick = () => openAdd();
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+// ---------- Cleaning (Aruba Field Ops + WhatsApp Crew Brief) ----------
+let lastCleaningDays = {};
+
+function highlightCleanPreset(daysVal) {
+  document.querySelectorAll("#cleanPresets .chip").forEach(c => c.classList.toggle("active", c.dataset.days === daysVal));
+}
+
+async function renderCleaning() {
+  const from = $("#cFrom").value, to = $("#cTo").value;
+  const { tasks } = await api(`/api/tasks?from=${from}&to=${to}`);
+
+  // Populate cleaner filter dropdown
+  const whoSel = $("#cleanWho");
+  whoSel.innerHTML = `<option value="all">${t("All crew ({n})", { n: S.setup.cleaners.length })}</option>` +
+    S.setup.cleaners.map(c => `<option value="${c.id}"${S.cleanWho === String(c.id) ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+
+  // Group into one job per unit per day
+  const days = {};
+  const crewStats = Object.fromEntries(S.setup.cleaners.map(c => [c.id, { total: 0, done: 0, turns: 0 }]));
+
+  for (const t of tasks) {
+    const jobs = (days[t.day] ??= {});
+    const j = (jobs[t.unit_id] ??= { unit_id: t.unit_id, unit: t.unit, building: t.building, tasks: [] });
+    j.tasks.push(t);
+  }
+  lastCleaningDays = days;
+
+  // Tally crew workload across the selected date range
+  for (const jobs of Object.values(days)) {
+    for (const j of Object.values(jobs)) {
+      const cid = j.tasks[0].cleaner_id;
+      if (cid != null && crewStats[cid]) {
+        crewStats[cid].total++;
+        if (j.tasks.every(t => t.done)) crewStats[cid].done++;
+        if (j.tasks.some(t => t.kind === "move_in") && j.tasks.some(t => t.kind === "move_out")) crewStats[cid].turns++;
+      }
+    }
+  }
+
+  $("#crewCards").innerHTML = S.setup.cleaners.map(c => {
+    const st = crewStats[c.id] || { total: 0, done: 0, turns: 0 };
+    const ratio = st.total ? st.done / st.total : 1;
+    return `<div class="crew-card">
+      <div class="crew-head">
+        <div class="crew-name-wrap">
+          ${dot(c.id)}
+          <input class="crew-name-input" data-cleaner="${c.id}" value="${esc(c.name)}" title="${t("Click to rename cleaner")}">
+        </div>
+        <span class="tag${st.turns ? " turn" : ""}" style="margin:0">${tn(st.total, "1 job", "{n} jobs")}${st.turns ? ` · ⚡ ${st.turns}` : ""}</span>
+      </div>
+      <div class="crew-stats">
+        <span>${t("<b>{done}</b> / {total} completed", { done: st.done, total: st.total })}</span>
+        <span style="margin-left:auto">${st.total ? pct(ratio) : "—"}</span>
+      </div>
+      <div class="mini-bar"><i style="width:${Math.round(ratio * 100)}%;background:${cleanerColor(c.id)}"></i></div>
+    </div>`;
+  }).join("");
+
+  const hideDone = $("#hideDone").checked;
+  const html = Object.entries(days).map(([day, jobs]) => {
+    let list = Object.values(jobs);
+    // Sort turnovers first, then unit name
+    list.sort((a, b) => {
+      const aT = a.tasks.length > 1 ? 0 : 1;
+      const bT = b.tasks.length > 1 ? 0 : 1;
+      return aT - bT || a.unit.localeCompare(b.unit);
+    });
+    if (S.cleanWho !== "all") list = list.filter(j => String(j.tasks[0].cleaner_id) === S.cleanWho);
+    if (hideDone) list = list.filter(j => !j.tasks.every(t => t.done));
+    if (!list.length) return "";
+
+    const turns = list.filter(j => j.tasks.some(t => t.kind === "move_out") && j.tasks.some(t => t.kind === "move_in")).length;
+    const load = S.setup.cleaners.map(c => `<span class="load">${dot(c.id)} ${list.filter(j => j.tasks[0].cleaner_id === c.id).length}</span>`).join("");
+
+    return `<div class="card day${day === TODAY ? " is-today" : ""}">
+      <div class="day-head">
+        <div class="day-head-left">
+          <h3>${fmtDay(day, { weekday: "long", month: "short", day: "numeric" })}</h3>
+          ${day === TODAY ? `<span class="tag turn" style="margin:0">${t("Today in Aruba")}</span>` : ""}
+          ${turns ? `<span class="tag warn" style="margin:0">${tn(turns, "⚡ 1 turnover", "⚡ {n} turnovers")}</span>` : ""}
+          ${load}
+        </div>
+        <button class="btn sm soft" data-copy-day="${day}" title="${t("Copy formatted cleaning list for WhatsApp")}">${t("📋 Copy WhatsApp brief")}</button>
+      </div>
+      ${list.map(j => {
+        const out = j.tasks.find(t => t.kind === "move_out"), inn = j.tasks.find(t => t.kind === "move_in");
+        const isTurn = Boolean(out && inn);
+        const t0 = j.tasks[0];
+        const done = j.tasks.every(t => t.done);
+        const u = unitById(j.unit_id);
+        const feats = unitFeatures(u);
+        const what = isTurn
+          ? `<span class="tag turn">${t("⚡ Turnover · 11a–3p")}</span>${t("{a} out → {b} in", { a: esc(out.guest), b: esc(inn.guest) })}`
+          : out
+            ? `<span class="tag out">${t("↙ Move-out · 11a")}</span>${t("{g} checks out", { g: esc(out.guest) })}`
+            : `<span class="tag in">${t("↗ Move-in · 3p")}</span>${t("Prep for {g}", { g: esc(inn.guest) })}`;
+        return `<div class="job${done ? " done" : ""}${isTurn ? " is-turn" : ""}">
+          <input type="checkbox" data-done="${t0.id}"${done ? " checked" : ""} aria-label="${t("Mark done")}">
+          <div class="job-unit">
+            <strong>${esc(j.unit)}</strong>
+            <div class="sub">
+              <span>${esc(typeLabel(u))}</span>
+              ${j.building !== "Unassigned" ? `<span>· ${esc(j.building)}</span>` : ""}
+              ${feats.slice(0, 2).map(f => `<span class="u-tag ${f.cls}">${esc(f.label)}</span>`).join("")}
+            </div>
+          </div>
+          <span class="what">${what}</span>
+          <select class="who" data-task="${t0.id}">${t0.cleaner_id == null ? `<option value="">${t("Unassigned")}</option>` : ""}${S.setup.cleaners.map(c => `<option value="${c.id}"${c.id === t0.cleaner_id ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }).filter(Boolean).join("");
+
+  $("#days").innerHTML = html || `<div class="card muted" style="text-align:center;padding:28px">${t("No cleaning jobs match this date range and filter.")}</div>`;
+}
+
+function buildWhatsAppBrief(day) {
+  const jobs = Object.values(lastCleaningDays[day] || {});
+  const byCleaner = {};
+  for (const j of jobs) {
+    const cname = cleanerName(j.tasks[0].cleaner_id);
+    (byCleaner[cname] ??= []).push(j);
+  }
+  const lines = [`🌴 *${t("Aruba Stays · Cleaning Schedule")}*`, `📅 ${fmtDay(day, { weekday: "long", month: "short", day: "numeric" })} ${t("(11:00 AM out / 3:00 PM in)")}`, ""];
+  for (const [cname, list] of Object.entries(byCleaner)) {
+    lines.push(`👤 *${cname}* (${tn(list.length, "1 unit", "{n} units")}):`);
+    list.sort((a, b) => (b.tasks.length - a.tasks.length) || a.unit.localeCompare(b.unit));
+    for (const j of list) {
+      const out = j.tasks.find(t => t.kind === "move_out"), inn = j.tasks.find(t => t.kind === "move_in");
+      const u = unitById(j.unit_id);
+      const poolNote = /plunge/.test(`${u.name} ${u.title || ""}`.toLowerCase()) ? ` [${t("Plunge Pool")}]` : "";
+      const kind = out && inn ? `⚡ ${t("TURNOVER")}` : out ? `↙ ${t("Move-out")}` : `↗ ${t("Move-in")}`;
+      const mark = j.tasks.every(t => t.done) ? "✅ " : "• ";
+      lines.push(`${mark}${j.unit}${poolNote} — ${kind}`);
+    }
+    lines.push("");
+  }
+  return lines.join("\n").trim();
+}
+
+$("#days").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-copy-day]");
+  if (!btn) return;
+  const text = buildWhatsAppBrief(btn.dataset.copyDay);
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(t("WhatsApp cleaning brief copied to clipboard"));
+  } catch {
+    toast(t("Couldn't copy: the browser blocked the clipboard"));
+  }
+});
+
+$("#days").addEventListener("change", async e => {
+  const el = e.target;
+  if (el.dataset.task && el.value) await api(`/api/tasks/${el.dataset.task}`, { method: "PATCH", body: { cleaner_id: +el.value } });
+  if (el.dataset.done) await api(`/api/tasks/${el.dataset.done}`, { method: "PATCH", body: { done: el.checked } });
+  renderCleaning();
+  renderPulse();
+});
+
+$("#crewCards").addEventListener("change", async e => {
+  if (!e.target.dataset.cleaner) return;
+  try {
+    await api(`/api/cleaners/${e.target.dataset.cleaner}`, { method: "PATCH", body: { name: e.target.value } });
+    toast(t("Cleaner renamed"));
+  } catch (err) { toast(err.message); }
+  S.setup = await api("/api/setup");
+  renderCleaning();
+  renderPulse();
+});
+
+$("#cleanPresets").addEventListener("click", e => {
+  const c = e.target.closest("[data-days]");
+  if (!c) return;
+  const n = Number(c.dataset.days);
+  if (n === 1) {
+    const tmr = addDays(TODAY, 1);
+    $("#cFrom").value = tmr; $("#cTo").value = tmr;
+  } else {
+    $("#cFrom").value = TODAY; $("#cTo").value = addDays(TODAY, n);
+  }
+  highlightCleanPreset(c.dataset.days);
+  renderCleaning();
+});
+
+$("#cFrom").value = TODAY;
+$("#cTo").value = addDays(TODAY, 6);
+$("#cFrom").onchange = $("#cTo").onchange = () => { highlightCleanPreset(null); renderCleaning(); };
+$("#cleanWho").onchange = e => { S.cleanWho = e.target.value; renderCleaning(); };
+$("#hideDone").onchange = renderCleaning;
+
+// ---------- Gaps ----------
+function renderGaps() {
+  const showPast = $("#showPast").checked;
+  const upcoming = S.gaps.filter(g => g.upcoming);
+  const soon = upcoming.filter(g => diff(TODAY, g.start) <= 14);
+  const nights = upcoming.reduce((s, g) => s + g.nights, 0);
+  const potential = upcoming.reduce((s, g) => s + g.nights * g.suggested_rate, 0);
+  const avgRate = nights ? potential / nights : 0;
+
+  $("#gapCount").textContent = upcoming.length || "";
+
+  $("#gapKpis").innerHTML = [
+    [t("Upcoming Gaps"), upcoming.length, t("{n} starting within 14 days", { n: soon.length }), ""],
+    [t("Recoverable Revenue"), money(potential), t("Across {n} empty nights", { n: nights }), ""],
+    [t("Avg Suggested Rate"), money(avgRate), t("Discounted for fast island fill"), ""],
+    [t("Discount Tiers"), Object.entries(S.setup.gap.discount).map(([n, d]) => `${n}n −${pct(d)}`).join(" · "), t("Configured in core.py"), "font-size:17px;white-space:nowrap"],
+  ].map(([l, v, s, st]) => `<div class="kpi"><div class="l">${l}</div><div class="v" style="${st}">${v}</div><div class="s">${s}</div></div>`).join("");
+
+  const season = arubaSeason(TODAY.slice(0, 7));
+  $("#gapCallout").innerHTML = `<div><b>${season.icon} ${esc(t("{season} in Aruba:", { season: season.label }))}</b> ${esc(season.detail)}</div>
+    <span class="muted" style="font-size:12px">${t("Click <b>Book gap</b> to prefill discounted dates &amp; assign cleaners.")}</span>`;
+
+  let rows = S.gaps.filter(g => showPast || g.upcoming);
+  if (S.gapFilter === "soon") rows = rows.filter(g => g.upcoming && diff(TODAY, g.start) <= 14);
+  else if (["1", "2", "3"].includes(S.gapFilter)) rows = rows.filter(g => String(g.nights) === S.gapFilter);
+
+  $("#gapTable").innerHTML = `<thead><tr>
+    <th>${t("Dates")}</th><th class="num">${t("Nights")}</th><th>${t("Unit")}</th><th class="num">${t("Base")}</th><th class="num">${t("Suggested")}</th><th class="num">${t("Gap Value")}</th><th></th>
+  </tr></thead><tbody>` +
+    (rows.map(g => {
+      const u = unitById(g.unit_id);
+      const daysAway = diff(TODAY, g.start);
+      const urg = !g.upcoming
+        ? `<span class="tag" style="margin-left:6px">${t("Past")}</span>`
+        : daysAway <= 0 ? `<span class="tag turn" style="margin-left:6px">${t("Open now")}</span>`
+        : daysAway <= 7 ? `<span class="tag turn" style="margin-left:6px">${t("In {n}d", { n: daysAway })}</span>`
+        : daysAway <= 14 ? `<span class="tag warn" style="margin-left:6px">${t("In {n}d", { n: daysAway })}</span>` : "";
+      return `<tr class="${g.upcoming ? "" : "past"}">
+        <td><b>${fmtDay(g.start)}</b> → ${fmtDay(g.end)}${urg}</td>
+        <td class="num">${g.nights}</td>
+        <td><b>${esc(g.unit)}</b> <span class="muted" style="font-size:12px">${esc(typeLabel(u))}${u.rating ? ` · ★${u.rating}` : ""}${g.building !== "Unassigned" ? ` · ${esc(g.building)}` : ""}</span></td>
+        <td class="num muted">${money(g.base_rate)}</td>
+        <td class="num"><b>${money(g.suggested_rate)}</b> <span class="tag warn" style="margin:0 0 0 4px">−${pct(g.discount)}</span></td>
+        <td class="num"><b>${money(g.suggested_rate * g.nights)}</b></td>
+        <td style="text-align:right"><button class="btn sm soft" data-unit="${g.unit_id}" data-s="${g.start}" data-e="${g.end}">${t("Book gap")}</button></td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">${t("No gaps match this filter.")}</td></tr>`) + `</tbody>`;
+}
+
+$("#gapChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  S.gapFilter = b.dataset.gf;
+  document.querySelectorAll("#gapChips .chip").forEach(c => c.classList.toggle("active", c === b));
+  renderGaps();
+});
+$("#showPast").onchange = renderGaps;
+$("#gapTable").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) openAdd({ unit_id: b.dataset.unit, check_in: b.dataset.s, check_out: b.dataset.e });
+});
+
+// ---------- Revenue ----------
+async function renderRevenue() {
+  const r = await api(`/api/revenue?month=${S.month}`);
+  S.revData = r;
+  const tot = r.total;
+  const revpar = tot.available ? tot.revenue / tot.available : 0;
+
+  $("#kpis").innerHTML = [
+    [t("Month Revenue"), money(tot.revenue), r.estimated_bookings ? tn(r.estimated_bookings, "1 est. feed booking", "{n} est. feed bookings") : t("All payouts confirmed")],
+    [t("Occupancy"), pct(tot.occupancy), t("{n} of {total} available nights", { n: tot.nights, total: tot.available }), tot.occupancy],
+    [t("Avg Nightly Rate (ADR)"), money(tot.adr), t("Booked revenue ÷ booked nights")],
+    [t("RevPAR"), money(revpar), t("Revenue per available room-night")],
+    [t("Revenue / Unit"), money(tot.revenue / Math.max(1, S.setup.units.length)), t("{n} active Aruba units", { n: S.setup.units.length })],
+  ].map(([l, v, s, bar]) => `<div class="kpi">
+    <div class="l">${l}</div>
+    <div class="v">${v}</div>
+    <div class="s">${s}</div>
+    ${bar != null ? `<div class="mini-bar"><i style="width:${Math.round(bar * 100)}%"></i></div>` : ""}
+  </div>`).join("");
+
+  $("#estNote").hidden = !r.estimated_bookings;
+  $("#estNote").innerHTML = `<div>${tn(r.estimated_bookings,
+    "<b>Estimated feed prices:</b> 1 booking in {month} came from a calendar feed using base rate × nights. Click any booking on the calendar to enter the real payout.",
+    "<b>Estimated feed prices:</b> {n} bookings in {month} came from a calendar feed using base rate × nights. Click any booking on the calendar to enter the real payout.",
+    { month: esc(fmtDay(S.month + "-01", { month: "long", year: "numeric" })) })}</div>`;
+
+  // Crisp sunlit SVG trend chart
+  const W = 820, H = 230, pad = { l: 62, r: 12, b: 42, t: 24 };
+  const max = Math.max(1, ...r.trend.map(m => m.revenue));
+  const bw = (W - pad.l - pad.r) / r.trend.length;
+  const y = v => H - pad.b - (v / max) * (H - pad.b - pad.t);
+  const ticks = [0, .5, 1].map(f => max * f);
+
+  $("#chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Monthly revenue")}">
+    ${ticks.map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v === 0 ? "" : "3 3"}"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end">${money(v)}</text>`).join("")}
+    ${r.trend.map((m, i) => {
+      const x = pad.l + i * bw + 7;
+      const w = Math.max(10, bw - 14);
+      const h = Math.max(0, H - pad.b - y(m.revenue));
+      const cur = m.month === S.month;
+      const mo = Number(m.month.split("-")[1]);
+      const isHigh = mo === 12 || mo <= 4;
+      const fill = cur ? "var(--accent)" : (isHigh ? "#8ad6cf" : "#c6e7e4");
+      return `<g style="cursor:pointer" data-m="${m.month}">
+        <title>${t("{m}: {rev} · {pct} occupied · ADR {adr}", { m: fmtDay(m.month + "-01", { month: "long", year: "numeric" }), rev: money(m.revenue), pct: pct(m.occupancy), adr: money(m.adr) })}</title>
+        <rect x="${x}" y="${y(m.revenue)}" width="${w}" height="${h}" rx="6" fill="${fill}"/>
+        ${cur ? `<text x="${x + w / 2}" y="${Math.max(14, y(m.revenue) - 6)}" text-anchor="middle" style="fill:var(--text);font-weight:700;font-size:11px">${money(m.revenue)}</text>` : ""}
+        <text x="${x + w / 2}" y="${H - 22}" text-anchor="middle" style="${cur ? "fill:var(--text);font-weight:700" : ""}">${fmtDay(m.month + "-01", { month: "short" })}</text>
+        <text x="${x + w / 2}" y="${H - 8}" text-anchor="middle" style="font-size:10px;fill:var(--subtle)">${pct(m.occupancy)}</text>
+      </g>`;
+    }).join("")}
+  </svg>`;
+
+  drawRevenueTables();
+}
+
+function drawRevenueTables() {
+  const r = S.revData;
+  if (!r) return;
+  const q = ($("#revUnitSearch").value || "").trim().toLowerCase();
+  const unitMap = Object.fromEntries(S.setup.units.map(u => [u.name, u]));
+
+  const head = first => `<thead><tr><th>${first}</th><th class="num">${t("Revenue")}</th><th class="num">${t("Nights")}</th><th>${t("Occupancy")}</th><th class="num">${t("ADR")}</th></tr></thead>`;
+  const row = (name, x, extra = "", cls = "") => `<tr class="${cls}">
+    <td><b>${esc(name)}</b>${extra}</td>
+    <td class="num"><b>${money(x.revenue)}</b></td>
+    <td class="num">${x.nights}</td>
+    <td><span class="occ" style="width:${Math.round(x.occupancy * 58)}px"></span><span style="font-variant-numeric:tabular-nums">${pct(x.occupancy)}</span></td>
+    <td class="num">${money(x.adr)}</td>
+  </tr>`;
+
+  $("#bldTable").innerHTML = head(t("Building")) + "<tbody>" +
+    r.buildings.map(b => row(bName(b.building), b)).join("") +
+    row(t("Portfolio Total"), r.total, "", "total-row") + "</tbody>";
+
+  const unitsFiltered = r.units.filter(u => !q || u.unit.toLowerCase().includes(q) || u.building.toLowerCase().includes(q));
+  $("#unitTable").innerHTML = head(t("Unit")) + "<tbody>" +
+    (unitsFiltered.map(u => {
+      const meta = unitMap[u.unit] || {};
+      const extra = ` <span class="muted" style="font-size:11.5px">${esc(typeLabel(meta))}${meta.rating ? ` · ★${meta.rating}` : ""}</span>`;
+      return row(u.unit, u, extra);
+    }).join("") || `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">${t("No matching units.")}</td></tr>`) + "</tbody>";
+}
+
+$("#chart").addEventListener("click", e => {
+  const g = e.target.closest("[data-m]");
+  if (g) { S.month = g.dataset.m; refresh(false); }
+});
+$("#revUnitSearch").addEventListener("input", drawRevenueTables);
+
+// ---------- Feeds ----------
+const syncMsg = r => t("{a} new, {m} changed, {c} cancelled", { a: r.added, m: r.moved, c: r.cancelled }) + (r.problems.length ? tn(r.problems.length, " · 1 problem", " · {n} problems") : "");
+
+async function renderFeeds() {
+  const f = $("#feedForm");
+  if (!f.unit_id.options.length) f.unit_id.innerHTML = unitOptions();
+  S.feedsData = await api("/api/feeds");
+  drawFeeds();
+}
+
+function drawFeeds() {
+  if (!S.feedsData) return;
+  const { feeds, auto_minutes } = S.feedsData;
+  const q = ($("#feedSearch").value || "").trim().toLowerCase();
+  const rows = feeds.filter(x => !q || x.unit.toLowerCase().includes(q) || x.source.toLowerCase().includes(q) || x.url.toLowerCase().includes(q));
+
+  $("#feedNote").innerHTML = t("<b>{n} of {total}</b> Aruba units connected · ", { n: feeds.length, total: S.setup.units.length }) +
+    (auto_minutes > 0 ? t("Auto-syncs every {n} minutes", { n: auto_minutes }) : t("Auto-sync off — use ⟳ Sync"));
+
+  const short = u => u.replace(/^https?:\/\//, "").replace(/\?.*$/, "");
+  $("#feedTable").innerHTML = `<thead><tr><th>${t("Unit")}</th><th>${t("Source")}</th><th>${t("Feed Link")}</th><th class="num">${t("Bookings")}</th><th>${t("Status")}</th><th></th></tr></thead><tbody>` +
+    (rows.map(x => {
+      const hasErr = x.status?.includes("|");
+      const statusBadge = !x.last_sync
+        ? `<span class="tag" style="margin:0">${t("Never synced")}</span>`
+        : hasErr ? `<span class="tag turn" style="margin:0">${t("Needs attention")}</span>`
+        : `<span class="tag ok" style="margin:0">${esc(t("Synced · {when}", { when: relTime(x.last_sync) }))}</span>`;
+      return `<tr>
+        <td><b>${esc(x.unit)}</b> ${x.building !== "Unassigned" ? `<span class="muted" style="font-size:12px">${esc(x.building)}</span>` : ""}</td>
+        <td><span class="tag" style="margin:0">${esc(x.source)}</span></td>
+        <td class="muted" style="font-size:12px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.url)}">${esc(short(x.url))}</td>
+        <td class="num">${x.bookings}</td>
+        <td>${statusBadge}<div class="${hasErr ? "err" : "muted"}" style="font-size:11.5px;margin-top:2px">${esc(x.status || "")}</div></td>
+        <td style="text-align:right"><button class="btn sm danger" data-remove="${x.id}">${t("Remove")}</button></td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">${t("No feeds yet. Add one above or start demo mode.")}</td></tr>`) + "</tbody>";
+}
+
+$("#feedSearch").addEventListener("input", drawFeeds);
+$("#feedForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  try {
+    const r = await api("/api/feeds", { method: "POST", body });
+    e.target.url.value = "";
+    $("#feedErr").textContent = "";
+    toast(t("Feed added: ") + syncMsg(r));
+    refresh();
+  } catch (err) { $("#feedErr").textContent = err.message; }
+});
+$("#feedTable").addEventListener("click", async e => {
+  const id = e.target.dataset.remove;
+  if (!id) return;
+  if (!confirm(t("Stop syncing this feed? Bookings already imported stay on the calendar."))) return;
+  await api(`/api/feeds/${id}`, { method: "DELETE" });
+  toast(t("Feed removed"));
+  renderFeeds();
+  renderPulse();
+});
+$("#syncNow").onclick = async () => {
+  const btn = $("#syncNow");
+  btn.disabled = true;
+  btn.textContent = t("Syncing…");
+  try {
+    const { results } = await api("/api/sync", { method: "POST" });
+    const sum = results.reduce((a, r) => ({
+      added: a.added + r.added, moved: a.moved + r.moved,
+      cancelled: a.cancelled + r.cancelled, problems: a.problems.concat(r.problems)
+    }), { added: 0, moved: 0, cancelled: 0, problems: [] });
+    toast(results.length ? tn(results.length, "Synced 1 feed: {msg}", "Synced {n} feeds: {msg}", { msg: syncMsg(sum) }) : t("No feeds yet. Add them in the Feeds tab."));
+    refresh();
+  } catch (err) { toast(err.message); }
+  btn.disabled = false;
+  btn.textContent = t("⟳ Sync");
+};
+
+// ---------- Demo (Fake Airbnb) ----------
+function renderDemo() {
+  $("#demoBadge").hidden = !S.setup.demo;
+  $("#demoCard").innerHTML = S.setup.demo
+    ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+         <div>
+           <h3 style="display:flex;align-items:center;gap:8px">${t("Demo mode is active")} <span class="demo-pill">${t("DEMO DATA")}</span></h3>
+           <p class="muted" style="margin:0;max-width:680px">${t("Every Aruba listing is synced with a simulated Airbnb iCal feed. Trigger live bookings, cancellations, and stay extensions below, then click <b>⟳ Sync</b>.")}</p>
+         </div>
+         <div class="row" style="gap:8px">
+           <button class="btn primary" id="demoActivity">${t("Simulate Airbnb activity")}</button>
+           <button class="btn danger" id="demoStop">${t("Turn off demo")}</button>
+         </div>
+       </div>
+       <ul id="demoEvents" class="muted" style="margin:10px 0 0;padding-left:18px;font-size:13px"></ul>`
+    : `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+         <div>
+           <h3>${t("Demo mode")}</h3>
+           <p class="muted" style="margin:0">${t("Connect all {n} Aruba listings to a simulated Airbnb feed so you can preview syncing, turnovers, and gap pricing before pasting real links.", { n: S.setup.units.filter(u => u.airbnb_id).length })}</p>
+         </div>
+         <button class="btn primary" id="demoStart">${t("Start demo")}</button>
+       </div>`;
+}
+
+$("#demoCard").addEventListener("click", async e => {
+  const id = e.target.id;
+  if (id === "demoStart") {
+    if (!confirm(t("Start the demo? This deletes every booking and feed in the app and replaces them with simulated Airbnb bookings."))) return;
+    e.target.disabled = true;
+    e.target.textContent = t("Connecting rooms…");
+    const r = await api("/api/demo/start", { method: "POST" });
+    toast(t("Demo on: {f} rooms connected, {a} bookings imported with cleaners assigned", { f: r.feeds, a: r.added }));
+  } else if (id === "demoActivity") {
+    const { events } = await api("/api/demo/activity", { method: "POST" });
+    $("#demoEvents").innerHTML = `<li><b>${t("Happened on Airbnb just now:")}</b></li>` + events.map(x => `<li>${esc(x)}</li>`).join("") + `<li>${t("Click <b>⟳ Sync</b> in the header to pull these changes in.")}</li>`;
+    return;
+  } else if (id === "demoStop") {
+    if (!confirm(t("Turn off the demo? This removes the demo feeds and every booking they imported."))) return;
+    const r = await api("/api/demo/stop", { method: "POST" });
+    toast(t("Demo off: {n} demo feeds and their bookings removed", { n: r.removed }));
+  } else return;
+  S.setup = await api("/api/setup");
+  refresh();
+});
+
+// ---------- Shell ----------
+function updateSeasonPill() {
+  const s = arubaSeason(S.month);
+  const pill = $("#seasonPill");
+  pill.className = `season-pill ${s.cls}`;
+  pill.textContent = `${s.icon} ${s.label}`;
+  pill.title = s.detail;
+}
+
+async function refresh(reloadGaps = true) {
+  $("#monthLabel").textContent = fmtDay(S.month + "-01", { month: "long", year: "numeric" });
+  updateSeasonPill();
+  if (reloadGaps) S.gaps = (await api("/api/gaps")).gaps;
+  await renderPulse();
+  renderGaps();
+  if (S.tab === "calendar") await renderCalendar();
+  if (S.tab === "cleaning") await renderCleaning();
+  if (S.tab === "revenue") await renderRevenue();
+  if (S.tab === "feeds") { renderDemo(); await renderFeeds(); }
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+$("#prev").onclick = () => { S.month = shiftMonth(S.month, -1); refresh(false); };
+$("#next").onclick = () => { S.month = shiftMonth(S.month, 1); refresh(false); };
+$("#thisMonth").onclick = () => { S.month = TODAY.slice(0, 7); refresh(false); };
+
+// Language picker
+collectStatic();
+$("#langSel").innerHTML = Object.entries(LANGS).map(([k, l]) => `<option value="${k}">${l.label}</option>`).join("");
+$("#langSel").value = LANG;
+applyStatic();
+$("#langSel").onchange = e => {
+  LANG = e.target.value;
+  try { localStorage.setItem("lang", LANG); } catch {}
+  applyStatic();
+  updateArubaClock();
+  $("#feedForm").unit_id.innerHTML = "";
+  if (S.setup) refresh(false);
+};
+
+(async () => {
+  S.setup = await api("/api/setup");
+  $("#demoBadge").hidden = !S.setup.demo;
+  refresh();
+})();
+</script>
+</body>
+</html>
